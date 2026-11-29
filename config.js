@@ -2,8 +2,14 @@
 //  CONFIGURACIÓN DE «RUSO CON KATIA» — edita solo este archivo
 // ============================================================
 window.SITE_CONFIG = {
+  // Publicación progresiva: la 1.ª clase se abre en startDate y cada clase siguiente
+  // daysPerClass días después (día 1 lección, día 2 vocabulario, día 3 repaso).
+  // Para ver todo sin bloqueo: añade ?preview=1 a la dirección.
+  startDate: "2026-12-01",
+  daysPerClass: 3,
+
   // Enlace de tu canal de YouTube (para el botón «Suscríbete»)
-  youtubeChannel: "https://www.youtube.com/@RusoConKatia",
+  youtubeChannel: "https://www.youtube.com/@RusoconKatia",
 
   // ID de cada video de YouTube (lo que va después de "watch?v=").
   // Ejemplo: "00-1": "dQw4w9WgXcQ". Si está vacío, la página muestra «Próximamente».
