@@ -1,0 +1,32 @@
+// ============================================================
+//  CONFIGURACIÓN DE «RUSO CON KATIA» — edita solo este archivo
+// ============================================================
+window.SITE_CONFIG = {
+  // Enlace de tu canal de YouTube (para el botón «Suscríbete»)
+  youtubeChannel: "https://www.youtube.com/@RusoConKatia",
+
+  // ID de cada video de YouTube (lo que va después de "watch?v=").
+  // Ejemplo: "00-1": "dQw4w9WgXcQ". Si está vacío, la página muestra «Próximamente».
+  videos: {
+    "00-1": "", "00-2": "", "00-3": "",
+    "01-1": "", "01-2": "", "02-1": "", "02-2": "", "03-1": "", "03-2": "",
+    "04-1": "", "04-2": "", "05-1": "", "05-2": "", "06-1": "", "06-2": "",
+    "07-1": "", "07-2": "", "07-3": "", "08-1": "", "08-2": "", "08-3": "",
+    "09-1": "", "09-2": "", "09-3": "", "10-1": "", "10-2": "", "10-3": "",
+    "11-1": "", "11-2": "", "11-3": "", "12-1": "", "12-2": "", "12-3": "",
+    "13-1": "", "13-2": "", "13-3": "", "14-1": "", "14-2": "", "14-3": "",
+    "15-1": "", "15-2": "", "15-3": "", "16-1": "", "16-2": "", "16-3": "",
+    "17-1": "", "17-2": "", "17-3": "", "18-1": "", "18-2": "", "18-3": "", "18-4": ""
+  },
+
+  // Google AdSense: cuando te aprueben, pega aquí tu ID (ca-pub-XXXXXXXXXXXXXXXX)
+  // y el ID de un bloque de anuncios. Mientras esté vacío, no se muestra ningún anuncio.
+  adsenseClient: "",
+  adsenseSlot: "",
+
+  // Donaciones (Ko-fi, Patreon, Yape/Plin, etc.). Vacío = no se muestra el botón.
+  donateUrl: "",
+  donateLabel: "☕ Invítame un café",
+
+  contactEmail: ""
+};
