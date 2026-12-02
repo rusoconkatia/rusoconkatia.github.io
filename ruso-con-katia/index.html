@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruso con Katia — Curso de ruso gratis con videos y cuestionarios</title>
+<meta name="description" content="Aprende ruso gratis con Katia: 52 videos cortos desde el alfabeto, con cuestionarios interactivos por tema, vocabulario y pronunciación.">
+<link rel="icon" href="favicon.png">
+<link rel="alternate" hreflang="es" href="https://rusoconkatia.github.io/ruso-con-katia/">
+<link rel="alternate" hreflang="en" href="https://rusoconkatia.github.io/ruso-con-katia/en/">
+<link rel="alternate" hreflang="it" href="https://rusoconkatia.github.io/ruso-con-katia/it/">
+<link rel="alternate" hreflang="pt" href="https://rusoconkatia.github.io/ruso-con-katia/pt/">
+<link rel="alternate" hreflang="fr" href="https://rusoconkatia.github.io/ruso-con-katia/fr/">
+<link rel="alternate" hreflang="de" href="https://rusoconkatia.github.io/ruso-con-katia/de/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FBF6EE;--paper:#fff;--ink:#21212D;--muted:#6F6860;--blue:#1C3F94;--soft-blue:#E2E9F8;--red:#C8102E;--soft-red:#FAE2E5;--green:#167860;--soft-green:#DEF2EB;--gold:#D6A028;--line:#E8DFD2}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Fira Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
+a{color:var(--blue)}
+.stripe{height:6px;background:linear-gradient(#fff 0 33%,var(--blue) 33% 66%,var(--red) 66%)}
+header{position:sticky;top:0;z-index:5;background:var(--cream);border-bottom:1px solid var(--line)}
+.bar{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:10px 20px}
+.bar img{height:44px;cursor:pointer}
+.bar nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:10px 18px;font-family:inherit;font-weight:600;font-size:15px;line-height:1;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--soft-blue)}
+.btn.red{background:var(--red);color:#fff}
+.btn.blue{background:var(--blue);color:#fff}
+.btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+main{max-width:1120px;margin:0 auto;padding:24px 20px 60px}
+.hero{display:grid;grid-template-columns:1.3fr .9fr;gap:40px;align-items:center;padding:28px 0 36px}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.05;margin:0 0 14px;letter-spacing:-.5px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p{font-size:19px;color:var(--muted);max-width:560px;margin:0 0 22px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.katia{position:relative;justify-self:center}
+.katia img{width:min(340px,80vw);aspect-ratio:1;object-fit:cover;border-radius:36px;border:8px solid #fff;box-shadow:0 18px 40px rgba(33,33,45,.12)}
+.katia .tag{position:absolute;left:18px;bottom:18px;background:var(--blue);color:#fff;border-radius:999px;padding:8px 16px;font-weight:600}
+.bubble{position:absolute;right:-6px;top:22px;background:#fff;border-radius:18px;padding:10px 14px;font-weight:700;color:var(--red);box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:6px 0 34px}
+.stat{background:#fff;border-radius:22px;padding:18px;text-align:center}
+.stat b{display:block;font-size:34px;color:var(--blue)}
+.stat span{color:var(--muted);font-size:14px}
+h2{font-size:28px;margin:30px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:#fff;border-radius:20px;padding:16px 18px;cursor:pointer;border:1.5px solid transparent;transition:.15s;display:flex;flex-direction:column;gap:6px}
+.card:hover{border-color:var(--blue);transform:translateY(-2px)}
+.card small{color:var(--muted);font-weight:500}
+.card strong{font-size:17px;line-height:1.25}
+.card .meta{display:flex;gap:8px;align-items:center;margin-top:auto;font-size:13px;color:var(--muted)}
+.pill{background:var(--soft-blue);color:var(--blue);border-radius:999px;padding:3px 10px;font-weight:600;font-size:12px}
+.pill.done{background:var(--soft-green);color:var(--green)}
+.group-title{display:flex;align-items:baseline;gap:10px;margin:28px 0 10px}
+.group-title h3{margin:0;font-size:21px}
+.group-title span{color:var(--muted);font-size:14px}
+.ad{margin:26px 0;min-height:0}
+.ad:empty{display:none}
+.lesson-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}
+.lesson-head h1{font-size:clamp(26px,3.6vw,38px);margin:4px 0 0;line-height:1.15}
+.crumb{color:var(--muted);font-weight:500}
+.video{aspect-ratio:16/9;background:#1d1d27;border-radius:24px;overflow:hidden;display:grid;place-items:center;color:#fff;text-align:center}
+.video iframe{width:100%;height:100%;border:0}
+.video .soon{padding:30px}
+.video .soon b{display:block;font-size:24px;margin-bottom:6px}
+.tabs{display:flex;gap:8px;margin:24px 0 14px;flex-wrap:wrap}
+.tab{border:0;background:#fff;border-radius:999px;padding:10px 18px;font-family:inherit;font-weight:600;font-size:15px;cursor:pointer;color:var(--muted)}
+.tab.on{background:var(--ink);color:#fff}
+.quiz{background:#fff;border-radius:26px;padding:26px;max-width:820px}
+.quiz .qtop{display:flex;justify-content:space-between;color:var(--muted);font-weight:600;font-size:14px}
+.quiz h3{margin:4px 0 2px;font-size:20px}
+.quiz .instr{color:var(--muted);margin:0 0 18px}
+.qword{font-size:clamp(26px,4vw,40px);font-weight:700;text-align:center;padding:26px 14px;border:3px solid var(--line);border-radius:22px;margin-bottom:6px}
+.qhint{text-align:center;color:var(--muted);margin-bottom:16px;min-height:1.4em}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:2px solid var(--line);background:#fff;border-radius:16px;padding:14px 16px;font-family:inherit;font-weight:500;font-size:19px;cursor:pointer}
+.opt:hover{border-color:var(--blue)}
+.opt.ok{border-color:var(--green);background:var(--soft-green)}
+.opt.bad{border-color:var(--red);background:var(--soft-red)}
+.feedback{margin-top:14px;font-weight:600;min-height:1.5em}
+.qnav{display:flex;gap:10px;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
+.speak{border:0;background:var(--soft-blue);color:var(--blue);border-radius:999px;padding:6px 12px;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer;margin-left:8px}
+.result{text-align:center;padding:20px}
+.result b{font-size:54px;color:var(--blue);display:block}
+.qlist{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.vocab div{background:#fff;border-radius:16px;padding:12px 14px}
+.vocab b{display:block;font-size:19px}
+.vocab span{color:var(--muted)}
+.pager{display:flex;justify-content:space-between;margin-top:30px;gap:10px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .in{max-width:1120px;margin:0 auto;padding:22px 20px;display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.legal{background:#fff;border-radius:22px;padding:26px;max-width:820px}
+@media (max-width:820px){.hero{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.bar nav .ghost{display:none}}
+.release{background:#fff;border:1px solid #e6e2d8;border-radius:18px;padding:18px 20px;margin:18px 0}
+.release b{font-size:18px}.release span{display:block;color:#666;margin-top:4px}
+.release .bar{height:10px;background:#eee;border-radius:9px;margin:12px 0;overflow:hidden}.release .bar i{display:block;height:100%;background:#c8102e}
+.release .chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font-size:13px;padding:4px 10px;border-radius:99px;background:#f1efe9;color:#888}.chip.on{background:#e3ecff;color:#1c3f94}
+.card.locked{opacity:.55;cursor:default}
+.brand{font-size:22px;font-weight:800;color:var(--blue);cursor:pointer;white-space:nowrap}.brand i{font-style:normal;color:var(--red)}
+.langsel{border:1.5px solid var(--line);border-radius:999px;padding:8px 10px;font-family:inherit;font-weight:600;background:#fff;color:var(--ink);cursor:pointer}
+</style>
+<script src="config.js"></script>
+<script>const L = {"lang": "es", "locale": "es", "brand": "Ruso con Katia", "title": "Ruso con Katia — Curso de ruso gratis con videos y cuestionarios", "desc": "Aprende ruso gratis con Katia: 52 videos cortos desde el alfabeto, con cuestionarios interactivos por tema, vocabulario y pronunciación.", "home": "Inicio", "course": "Curso", "subscribe": "▶ Suscríbete", "footer": "Ruso con Katia · Curso gratuito de ruso. Katia es una presentadora creada con IA.", "privacy": "Privacidad", "about": "Acerca de", "alphabet": "Alfabeto ruso", "lesson": "Lección", "content": "Contenido del curso", "of": "de", "classesAvail": "clases disponibles", "next": "Próxima", "on": "el", "availOn": "Disponible el", "questions": "preguntas", "h1": "Aprende ruso <em>desde cero</em>, con Katia", "heroP": "52 videos cortos de 5 minutos, desde el alfabeto hasta los aspectos del verbo, con cuestionarios interactivos para practicar cada tema. Gratis.", "startAlpha": "Empezar por el alfabeto →", "seeChannel": "▶ Ver el canal", "katiaAlt": "Katia, presentadora del curso", "sVideos": "videos", "sLessons": "lecciones", "sQuestions": "preguntas", "sDone": "temas completados", "startHere": "Empieza aquí", "seeAll": "Ver todo el curso →", "fullCourse": "El curso completo", "courseP": "Curso de ruso para principiantes, desde el alfabeto. Cada video dura unos 5 minutos. Se publica una clase nueva cada pocos días.", "videos": "videos", "back": "← Curso", "soonB": "Video próximamente", "soonP": "Mientras tanto, ¡practica con el cuestionario!", "quizzes": "📝 Cuestionarios", "vocab": "📚 Vocabulario", "prev": "← Anterior", "nextBtn": "Siguiente →", "noVocab": "Este video no tiene lista de vocabulario.", "noQuiz": "Este video no tiene cuestionario.", "r1": "¡Excelente! Отли́чно! 🎉", "r2": "¡Bien! Repasa el video y vuelve a intentarlo.", "r3": "¡Ánimo! Mira el video otra vez y repite el cuestionario.", "repeat": "Repetir", "nextQuiz": "Siguiente cuestionario →", "correct": "¡Correcto!", "wrong": "La respuesta correcta está en verde.", "listen": "🔊 Escuchar", "privTitle": "Política de privacidad", "priv1": "Ruso con Katia es un sitio educativo gratuito. No pedimos registro ni datos personales.", "priv2": "<b>Progreso:</b> tus resultados de los cuestionarios se guardan solo en tu navegador (almacenamiento local) y no se envían a ningún servidor.", "priv3": "<b>Videos:</b> los videos se muestran mediante YouTube (modo de privacidad mejorada). YouTube puede usar cookies según su propia política.", "priv4": "<b>Publicidad:</b> este sitio puede mostrar anuncios de Google AdSense. Google y sus socios usan cookies para mostrar anuncios basados en visitas anteriores a este y otros sitios. Puedes desactivar la publicidad personalizada en", "adsName": "Configuración de anuncios de Google", "contact": "Contacto", "aboutTitle": "Acerca de Ruso con Katia", "about1": "Un curso gratuito de ruso para hispanohablantes: alfabeto, gramática básica, vocabulario y pronunciación, en videos de 5 minutos con cuestionarios interactivos.", "about2": "Katia es una presentadora virtual creada con inteligencia artificial; las palabras rusas de los videos las pronuncia una voz sintética nativa.", "subChannel": "▶ Suscríbete al canal", "langLabel": "Idioma"};</script>
+<script src="data.js"></script>
+</head>
+<body>
+<div class="stripe"></div>
+<header><div class="bar">
+  <img src="logo_horizontal.png" alt="Ruso con Katia" onclick="go('#inicio')">
+  <nav>
+    <a class="btn ghost" href="#inicio">Inicio</a>
+    <a class="btn ghost" href="#curso">Curso</a>
+    <a class="btn red" id="sub-top" target="_blank" rel="noopener">▶ Suscríbete</a>
+    <select class="langsel" aria-label="Idioma" onchange="location.href=this.value"><option value="./" selected>Español</option><option value="en/">English</option><option value="it/">Italiano</option><option value="pt/">Português</option><option value="fr/">Français</option><option value="de/">Deutsch</option></select>
+  </nav>
+</div></header>
+<main id="app"></main>
+<footer><div class="in">
+  <div>© <span id="yr"></span> Ruso con Katia · Curso gratuito de ruso. Katia es una presentadora creada con IA.</div>
+  <div><a href="#privacidad">Privacidad</a> · <a href="#acerca">Acerca de</a></div>
+</div></footer>
+
+<script>
+const C = window.SITE_CONFIG || {}, D = window.COURSE || [];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store = { get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d } catch(e){ return d } },
+                set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)) } catch(e){} } };
+document.getElementById("yr").textContent = new Date().getFullYear();
+if (C.youtubeChannel) $("#sub-top").href = C.youtubeChannel; else $("#sub-top").style.display="none";
+function go(h){ location.hash = h }
+
+// ---------- AdSense (solo si está configurado) ----------
+let adsLoaded = false;
+function adSlot(){
+  if (!C.adsenseClient || !C.adsenseSlot) return '<div class="ad"></div>';
+  if (!adsLoaded){ const s=document.createElement("script"); s.async=true; s.crossOrigin="anonymous";
+    s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="+C.adsenseClient; document.head.appendChild(s); adsLoaded=true }
+  setTimeout(()=>{ try{ (window.adsbygoogle=window.adsbygoogle||[]).push({}) }catch(e){} },50);
+  return `<div class="ad"><ins class="adsbygoogle" style="display:block" data-ad-client="${esc(C.adsenseClient)}" data-ad-slot="${esc(C.adsenseSlot)}" data-ad-format="auto" data-full-width-responsive="true"></ins></div>`;
+}
+
+// ---------- pronunciación con la voz del navegador ----------
+function say(t){ try{ const u=new SpeechSynthesisUtterance(t.replace(/́/g,"")); u.lang="ru-RU"; u.rate=.85; speechSynthesis.cancel(); speechSynthesis.speak(u) }catch(e){} }
+
+// ---------- agrupación ----------
+function groupOf(v){ return v.id.startsWith("00") ? L.alphabet : L.lesson + " " + parseInt(v.id) }
+function groups(){ const g={}; D.forEach((v,i)=>{ (g[groupOf(v)] ||= []).push(i) }); return g }
+// ---------- publicación progresiva ----------
+const PREVIEW = /[?&]preview=1/.test(location.search);
+const GROUP_ORDER = []; D.forEach(v=>{ const g=groupOf(v); if(!GROUP_ORDER.includes(g)) GROUP_ORDER.push(g) });
+function groupDate(g){ const ds=D.filter(v=>groupOf(v)===g&&C.publish&&C.publish[v.id]).map(v=>new Date(C.publish[v.id])); return ds.length?new Date(Math.min(...ds)):releaseDate(g) }
+function releaseDate(g){ const k=GROUP_ORDER.indexOf(g); const d=new Date((C.startDate||"2026-12-01")+"T00:00:00");
+  d.setDate(d.getDate()+k*(C.daysPerClass||3)); return d }
+// Si un video tiene fecha y hora de publicación en YouTube (C.publish), la página lo abre a esa misma hora.
+function pubDate(v){ const p=C.publish&&C.publish[v.id]; return p ? new Date(p) : releaseDate(groupOf(v)) }
+function isOpen(v){ return PREVIEW || new Date() >= pubDate(v) }
+const fmt = d => d.toLocaleDateString(L.locale,{day:"numeric",month:"short"});
+function banner(){
+  const open=GROUP_ORDER.filter(g=>PREVIEW||new Date()>=groupDate(g)), next=GROUP_ORDER.find(g=>!(PREVIEW||new Date()>=groupDate(g)));
+  const pct=Math.round(100*open.length/GROUP_ORDER.length);
+  return `<div class="release"><div><b>${L.content}</b><span>${open.length} ${L.of} ${GROUP_ORDER.length} ${L.classesAvail}${next?` · ${L.next}: <b>${esc(next)}</b> ${L.on} ${fmt(groupDate(next))}`:''}</span></div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="chips">${GROUP_ORDER.map(g=>{const o=PREVIEW||new Date()>=groupDate(g);return `<span class="chip ${o?'on':''}">${o?'✓':'🔒'} ${esc(g.replace(L.lesson+' ','L'))}</span>`}).join('')}</div></div>`;
+}
+const progress = () => store.get("rck-progress", {});
+
+function card(i){
+  const v=D[i], p=progress()[v.id], nq=v.quizzes.reduce((a,q)=>a+q.items.length,0);
+  if(!isOpen(v)) return `<div class="card locked"><small>${esc(v.series)}</small><strong>${esc(v.title)}</strong>
+    <div class="meta"><span class="pill">🔒 ${L.availOn} ${fmt(pubDate(v))}</span></div></div>`;
+  return `<div class="card" onclick="go('#v-${v.id}')"><small>${esc(v.series)}</small><strong>${esc(v.title)}</strong>
+    <div class="meta"><span class="pill ${p?'done':''}">${p? '✓ '+p+'%' : nq+' '+L.questions}</span>${C.videos?.[v.id] ? '▶ video' : ''}</div></div>`;
+}
+
+// ---------- vistas ----------
+function home(){
+  const total=D.reduce((a,v)=>a+v.quizzes.reduce((b,q)=>b+q.items.length,0),0);
+  const done=Object.keys(progress()).length;
+  $("#app").innerHTML = `
+  <section class="hero"><div>
+    <h1>${L.h1}</h1>
+    <p>${L.heroP}</p>
+    <div class="cta"><a class="btn blue" href="#v-${D[0]?.id}">${L.startAlpha}</a>
+      <a class="btn line" href="${esc(C.youtubeChannel||'#')}" target="_blank" rel="noopener">${L.seeChannel}</a>
+      ${C.donateUrl ? `<a class="btn line" href="${esc(C.donateUrl)}" target="_blank" rel="noopener">${esc(C.donateLabel)}</a>` : ''}</div>
+  </div><div class="katia"><img src="katia.jpg" alt="${L.katiaAlt}"><span class="tag">Катя · Katia</span><span class="bubble">Привет!</span></div></section>
+  ${banner()}
+  <div class="stats"><div class="stat"><b>${D.length}</b><span>${L.sVideos}</span></div><div class="stat"><b>18</b><span>${L.sLessons}</span></div>
+    <div class="stat"><b>${total}</b><span>${L.sQuestions}</span></div><div class="stat"><b>${done}</b><span>${L.sDone}</span></div></div>
+  ${adSlot()}
+  <h2>${L.startHere}</h2><div class="grid">${[0,1,2].map(card).join("")}</div>
+  <div class="pager"><span></span><a class="btn blue" href="#curso">${L.seeAll}</a></div>`;
+}
+
+function course(){
+  const g=groups();
+  $("#app").innerHTML = `<h1 style="font-size:40px;margin:6px 0">${L.fullCourse}</h1>${banner()}
+  <p style="color:var(--muted);margin:0 0 10px">${L.courseP}</p>
+  ${Object.entries(g).map(([t,ids],k)=>`<div class="group-title"><h3>${esc(t)}</h3><span>${ids.length} ${L.videos}</span></div>
+     <div class="grid">${ids.map(card).join("")}</div>${k%4==1?adSlot():''}`).join("")}`;
+}
+
+let Q = null;
+function lesson(id){
+  const i=D.findIndex(v=>v.id===id); if(i<0) return home();
+  const v=D[i], yt=C.videos?.[id];
+  if(!isOpen(v)) return course();
+  $("#app").innerHTML = `
+  <div class="lesson-head"><div><a class="crumb" href="#curso">${L.back}</a> · <span class="crumb">${esc(v.series)}</span><h1>${esc(v.title)}</h1></div></div>
+  <div class="video">${yt ? `<iframe src="https://www.youtube-nocookie.com/embed/${esc(yt)}" title="${esc(v.title)}" allowfullscreen loading="lazy"></iframe>`
+     : `<div class="soon"><b>${L.soonB}</b>${L.soonP}</div>`}</div>
+  ${adSlot()}
+  <div class="tabs"><button class="tab on" id="t-q" onclick="showTab('q')">${L.quizzes}</button><button class="tab" id="t-v" onclick="showTab('v')">${L.vocab}</button></div>
+  <div id="pane"></div>
+  <div class="pager">${i>0?`<a class="btn line" href="#v-${D[i-1].id}">${L.prev}</a>`:'<span></span>'}
+     ${i<D.length-1?`<a class="btn blue" href="#v-${D[i+1].id}">${L.nextBtn}</a>`:''}</div>`;
+  Q = {v, set:0, n:0, score:0, answered:false};
+  showTab('q');
+}
+function showTab(t){
+  $("#t-q").classList.toggle("on",t==='q'); $("#t-v").classList.toggle("on",t==='v');
+  if(t==='v'){ $("#pane").innerHTML = Q.v.vocab.length ? `<div class="vocab">${Q.v.vocab.map(w=>`<div><b>${esc(w.ru)} <button class="speak" onclick='say(${JSON.stringify(w.ru)})'>🔊</button></b><span>${esc(w.es)}</span></div>`).join("")}</div>` : "<p>"+L.noVocab+"</p>"; return }
+  renderQuiz();
+}
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a }
+function options(set, item){
+  let pool=[...new Set(set.items.map(x=>x.a).filter(a=>a!==item.a))];
+  if(pool.length<3){ D.forEach(v=>v.quizzes.forEach(q=>q.items.forEach(x=>{ if(x.a!==item.a && pool.length<12) pool.push(x.a) }))) }
+  return shuffle([item.a, ...shuffle(pool).slice(0,3)]);
+}
+function renderQuiz(){
+  const v=Q.v; if(!v.quizzes.length){ $("#pane").innerHTML="<p>"+L.noQuiz+"</p>"; return }
+  const set=v.quizzes[Q.set];
+  const tabs = v.quizzes.length>1 ? `<div class="qlist">${v.quizzes.map((q,k)=>`<button class="tab ${k===Q.set?'on':''}" onclick="Q.set=${k};Q.n=0;Q.score=0;renderQuiz()">${k+1}. ${esc(q.title)}</button>`).join("")}</div>` : "";
+  if(Q.n>=set.items.length){
+    const pct=Math.round(100*Q.score/set.items.length), p=progress(); p[v.id]=Math.max(p[v.id]||0,pct); store.set("rck-progress",p);
+    $("#pane").innerHTML = tabs+`<div class="quiz"><div class="result"><b>${Q.score}/${set.items.length}</b>
+      <p>${pct>=80?L.r1:pct>=50?L.r2:L.r3}</p>
+      <div class="qnav" style="justify-content:center"><button class="btn line" onclick="Q.n=0;Q.score=0;renderQuiz()">${L.repeat}</button>
+      ${Q.set<v.quizzes.length-1?`<button class="btn blue" onclick="Q.set++;Q.n=0;Q.score=0;renderQuiz()">${L.nextQuiz}</button>`:''}</div></div></div>`;
+    return;
+  }
+  const it=set.items[Q.n]; Q.answered=false; Q.opts=options(set,it);
+  $("#pane").innerHTML = tabs+`<div class="quiz">
+    <div class="qtop"><span>${esc(set.title)}</span><span>${Q.n+1} / ${set.items.length} · ✓ ${Q.score}</span></div>
+    ${set.instr?`<p class="instr">${esc(set.instr)}</p>`:''}
+    <div class="qword">${esc(it.q)}</div><div class="qhint">${esc(it.hint||'')}</div>
+    <div class="opts">${Q.opts.map((o,k)=>`<button class="opt" onclick="pick(${k})">${esc(o)}</button>`).join("")}</div>
+    <div class="feedback" id="fb"></div>
+    <div class="qnav"><span></span><button class="btn blue" id="nx" style="visibility:hidden" onclick="Q.n++;renderQuiz()">${L.nextBtn}</button></div></div>`;
+}
+function pick(k){
+  if(Q.answered) return; Q.answered=true;
+  const it=Q.v.quizzes[Q.set].items[Q.n], btns=[...document.querySelectorAll(".opt")], ok=Q.opts[k]===it.a;
+  btns.forEach((b,j)=>{ if(Q.opts[j]===it.a) b.classList.add("ok"); else if(j===k) b.classList.add("bad") });
+  if(ok) Q.score++;
+  $("#fb").innerHTML = `${ok?'✅ '+L.correct:'❌ '+L.wrong} <span style="color:var(--muted);font-weight:500">${esc(it.tr||'')}</span><button class="speak" onclick='say(${JSON.stringify(it.a)})'>${L.listen}</button>`;
+  $("#nx").style.visibility="visible";
+}
+
+function privacy(){ $("#app").innerHTML = `<div class="legal"><h1>${L.privTitle}</h1>
+  <p>${L.priv1}</p>
+  <p>${L.priv2}</p>
+  <p>${L.priv3}</p>
+  <p>${L.priv4} <a href="https://adssettings.google.com" target="_blank" rel="noopener">${L.adsName}</a>.</p>
+  ${C.contactEmail?`<p><b>${L.contact}:</b> ${esc(C.contactEmail)}</p>`:''}</div>` }
+function about(){ $("#app").innerHTML = `<div class="legal"><h1>${L.aboutTitle}</h1>
+  <p>${L.about1}</p>
+  <p>${L.about2}</p>
+  <p><a class="btn red" href="${esc(C.youtubeChannel||'#')}" target="_blank" rel="noopener">${L.subChannel}</a></p></div>` }
+
+function route(){
+  const h=(location.hash||"#inicio").replace("#/","#"); window.scrollTo(0,0);
+  if(h.startsWith("#v-")) return lesson(decodeURIComponent(h.slice(3)));
+  if(h.startsWith("#v/")) return lesson(decodeURIComponent(h.slice(3)));
+  if(h==="#curso") return course();
+  if(h==="#privacidad") return privacy();
+  if(h==="#acerca") return about();
+  home();
+}
+window.addEventListener("hashchange", route); route();
+</script>
+</body>
+</html>
