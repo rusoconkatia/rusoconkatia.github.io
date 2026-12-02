@@ -142,23 +142,26 @@ function groups(){ const g={}; D.forEach((v,i)=>{ (g[groupOf(v)] ||= []).push(i)
 // ---------- publicación progresiva ----------
 const PREVIEW = /[?&]preview=1/.test(location.search);
 const GROUP_ORDER = []; D.forEach(v=>{ const g=groupOf(v); if(!GROUP_ORDER.includes(g)) GROUP_ORDER.push(g) });
+function groupDate(g){ const ds=D.filter(v=>groupOf(v)===g&&C.publish&&C.publish[v.id]).map(v=>new Date(C.publish[v.id])); return ds.length?new Date(Math.min(...ds)):releaseDate(g) }
 function releaseDate(g){ const k=GROUP_ORDER.indexOf(g); const d=new Date((C.startDate||"2026-12-01")+"T00:00:00");
   d.setDate(d.getDate()+k*(C.daysPerClass||3)); return d }
-function isOpen(v){ return PREVIEW || new Date() >= releaseDate(groupOf(v)) }
+// Si un video tiene fecha y hora de publicación en YouTube (C.publish), la página lo abre a esa misma hora.
+function pubDate(v){ const p=C.publish&&C.publish[v.id]; return p ? new Date(p) : releaseDate(groupOf(v)) }
+function isOpen(v){ return PREVIEW || new Date() >= pubDate(v) }
 const fmt = d => d.toLocaleDateString("es",{day:"numeric",month:"short"});
 function banner(){
-  const open=GROUP_ORDER.filter(g=>PREVIEW||new Date()>=releaseDate(g)), next=GROUP_ORDER.find(g=>!(PREVIEW||new Date()>=releaseDate(g)));
+  const open=GROUP_ORDER.filter(g=>PREVIEW||new Date()>=groupDate(g)), next=GROUP_ORDER.find(g=>!(PREVIEW||new Date()>=groupDate(g)));
   const pct=Math.round(100*open.length/GROUP_ORDER.length);
-  return `<div class="release"><div><b>Contenido del curso</b><span>${open.length} de ${GROUP_ORDER.length} clases disponibles${next?` · Próxima: <b>${esc(next)}</b> el ${fmt(releaseDate(next))}`:''}</span></div>
+  return `<div class="release"><div><b>Contenido del curso</b><span>${open.length} de ${GROUP_ORDER.length} clases disponibles${next?` · Próxima: <b>${esc(next)}</b> el ${fmt(groupDate(next))}`:''}</span></div>
     <div class="bar"><i style="width:${pct}%"></i></div>
-    <div class="chips">${GROUP_ORDER.map(g=>{const o=PREVIEW||new Date()>=releaseDate(g);return `<span class="chip ${o?'on':''}">${o?'✓':'🔒'} ${esc(g.replace('Lección ','L'))}</span>`}).join('')}</div></div>`;
+    <div class="chips">${GROUP_ORDER.map(g=>{const o=PREVIEW||new Date()>=groupDate(g);return `<span class="chip ${o?'on':''}">${o?'✓':'🔒'} ${esc(g.replace('Lección ','L'))}</span>`}).join('')}</div></div>`;
 }
 const progress = () => store.get("rck-progress", {});
 
 function card(i){
   const v=D[i], p=progress()[v.id], nq=v.quizzes.reduce((a,q)=>a+q.items.length,0);
   if(!isOpen(v)) return `<div class="card locked"><small>${esc(v.series)}</small><strong>${esc(v.title)}</strong>
-    <div class="meta"><span class="pill">🔒 Disponible el ${fmt(releaseDate(groupOf(v)))}</span></div></div>`;
+    <div class="meta"><span class="pill">🔒 Disponible el ${fmt(pubDate(v))}</span></div></div>`;
   return `<div class="card" onclick="go('#v-${v.id}')"><small>${esc(v.series)}</small><strong>${esc(v.title)}</strong>
     <div class="meta"><span class="pill ${p?'done':''}">${p? '✓ '+p+'%' : nq+' preguntas'}</span>${C.videos?.[v.id] ? '▶ video' : ''}</div></div>`;
 }
