@@ -185,7 +185,7 @@ function home(){
     <h1>${L.h1}</h1>
     <p>${L.heroP}</p>
     <div class="cta"><a class="btn blue" href="#v-${D[0]?.id}">${L.startAlpha}</a>
-      <a class="btn line" href="${esc(C.youtubeChannel||'#')}" target="_blank" rel="noopener">${L.seeChannel}</a>
+      ${C.youtubeChannel?`<a class="btn line" href="${esc(C.youtubeChannel)}" target="_blank" rel="noopener">${L.seeChannel}</a>`:''}
       ${C.donateUrl ? `<a class="btn line" href="${esc(C.donateUrl)}" target="_blank" rel="noopener">${esc(C.donateLabel)}</a>` : ''}</div>
   </div><div class="katia"><img src="../katia.jpg" alt="${L.katiaAlt}"><span class="tag">Катя · Katia</span><span class="bubble">Привет!</span></div></section>
   ${banner()}
@@ -271,7 +271,7 @@ function privacy(){ $("#app").innerHTML = `<div class="legal"><h1>${L.privTitle}
 function about(){ $("#app").innerHTML = `<div class="legal"><h1>${L.aboutTitle}</h1>
   <p>${L.about1}</p>
   <p>${L.about2}</p>
-  <p><a class="btn red" href="${esc(C.youtubeChannel||'#')}" target="_blank" rel="noopener">${L.subChannel}</a></p></div>` }
+  ${C.youtubeChannel?`<p><a class="btn red" href="${esc(C.youtubeChannel)}" target="_blank" rel="noopener">${L.subChannel}</a></p>`:''}</div>` }
 
 function route(){
   const h=(location.hash||"#inicio").replace("#/","#"); window.scrollTo(0,0);
