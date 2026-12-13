@@ -36,7 +36,7 @@ window.SITE_CONFIG = {
 
   // Donaciones (Ko-fi, Patreon, Yape/Plin, etc.). Vacío = no se muestra el botón.
   donateUrl: "",
-  donateLabel: "☕ Ko-fi",
+  donateLabel: "☕ Buy me a coffee",
 
   contactEmail: ""
 };
