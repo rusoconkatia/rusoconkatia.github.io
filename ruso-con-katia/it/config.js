@@ -35,7 +35,7 @@ window.SITE_CONFIG = {
   adsenseSlot: "",
 
   // Donaciones (Ko-fi, Patreon, Yape/Plin, etc.). Vacío = no se muestra el botón.
-  donateUrl: "",
+  donateUrl: "https://ko-fi.com/rusoconkatia",
   donateLabel: "☕ Offrimi un caffè",
 
   contactEmail: ""
