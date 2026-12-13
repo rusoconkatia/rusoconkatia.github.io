@@ -280,7 +280,7 @@ function tiersBox(){ return `<div class="tiers">${(C.tiers||[]).map((t,k)=>`<div
 function extraCard(x){
   const open = x.free || C.extrasRelease;
   if(!open) return `<a class="card members" href="${esc(C.memberUrl||'#')}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><small>${esc(x.series)}</small><strong>${esc(x.title)}</strong><div class="meta"><span class="pill">🔒 ${esc(C.membersOnly||'Solo miembros')}</span></div></a>`;
-  if(!x.yt) return `<div class="card locked"><small>${esc(x.series)}</small><strong>${esc(x.title)}</strong><div class="meta"><span class="pill">${esc(C.freeSoon||'Gratis · próximamente')}</span></div></div>`;
+  if(!x.yt) return `<div class="card locked"><small>${esc(x.series)}</small><strong>${esc(x.title)}</strong><div class="meta"><span class="pill">${esc(x.free?(C.freeSoon||'Gratis · próximamente'):'Próximamente')}</span></div></div>`;
   return `<div class="card" onclick="go('#x-${x.id}')"><small>${esc(x.series)}</small><strong>${esc(x.title)}</strong><div class="meta"><span class="pill done">${esc(x.free?(C.freeLabel||'Gratis'):(C.releasedLabel||'Disponible'))}</span>▶ video</div></div>`;
 }
 function extras(){
