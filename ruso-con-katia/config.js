@@ -51,6 +51,9 @@ window.SITE_CONFIG = {
 
   // Sección «Vocabulario y Podcast»: 5 episodios gratis por serie (pega el ID de YouTube en "yt"),
   // el resto aparece con candado y lleva a Ko-fi.
+  // Cuando AdSense apruebe el sitio: pon true para abrir TODOS los episodios en la web
+  // (necesitan su ID de YouTube en "yt"; súbelos a YouTube como OCULTOS).
+  extrasRelease: false,
   extrasTitle: "Vocabulario y Podcast",
   extrasIntro: "Dos series para reforzar cada lección: Vocabulario (palabras con pronunciación) y Podcast (diálogos para entrenar el oído). 5 episodios de cada serie son gratis; la serie completa está en Ko-fi para miembros.",
   wantAll: "¿Quieres ver la serie completa? Apóyanos en Ko-fi",

@@ -278,20 +278,21 @@ function pick(k){
 // ---------- Vocabulario y Podcast (episodios gratis + serie completa en Ko-fi) ----------
 function tiersBox(){ return `<div class="tiers">${(C.tiers||[]).map((t,k)=>`<div class="tier ${k===1?'hot':''}"><strong>${esc(t.name)}</strong><b>${esc(t.price)}</b><small>${esc(t.per||'')}</small><p>${esc(t.desc)}</p></div>`).join('')}</div>` }
 function extraCard(x){
-  if(!x.free) return `<a class="card members" href="${esc(C.memberUrl||'#')}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><small>${esc(x.series)}</small><strong>${esc(x.title)}</strong><div class="meta"><span class="pill">🔒 ${esc(C.membersOnly||'Solo miembros')}</span></div></a>`;
+  const open = x.free || C.extrasRelease;
+  if(!open) return `<a class="card members" href="${esc(C.memberUrl||'#')}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><small>${esc(x.series)}</small><strong>${esc(x.title)}</strong><div class="meta"><span class="pill">🔒 ${esc(C.membersOnly||'Solo miembros')}</span></div></a>`;
   if(!x.yt) return `<div class="card locked"><small>${esc(x.series)}</small><strong>${esc(x.title)}</strong><div class="meta"><span class="pill">${esc(C.freeSoon||'Gratis · próximamente')}</span></div></div>`;
-  return `<div class="card" onclick="go('#x-${x.id}')"><small>${esc(x.series)}</small><strong>${esc(x.title)}</strong><div class="meta"><span class="pill done">${esc(C.freeLabel||'Gratis')}</span>▶ video</div></div>`;
+  return `<div class="card" onclick="go('#x-${x.id}')"><small>${esc(x.series)}</small><strong>${esc(x.title)}</strong><div class="meta"><span class="pill done">${esc(x.free?(C.freeLabel||'Gratis'):(C.releasedLabel||'Disponible'))}</span>▶ video</div></div>`;
 }
 function extras(){
   const X=C.extras||[], ser=[...new Set(X.map(x=>x.series))];
   $("#app").innerHTML = `<h1 style="font-size:40px;margin:6px 0">${esc(C.extrasTitle||'Vocabulario y Podcast')}</h1>
   <p style="color:var(--muted);margin:0 0 6px">${esc(C.extrasIntro||'')}</p>
   ${tiersBox()}<p>${memberBtn('red')}</p>
-  ${ser.map(s=>{const ids=X.filter(x=>x.series===s);return `<div class="group-title"><h3>${esc(s)}</h3><span>${ids.filter(x=>x.free).length} ${esc(C.freeLabel||'gratis')} · ${ids.length} en total</span></div><div class="grid">${ids.map(extraCard).join('')}</div>`}).join('')}
+  ${ser.map(s=>{const ids=X.filter(x=>x.series===s);return `<div class="group-title"><h3>${esc(s)}</h3><span>${C.extrasRelease?ids.length+' episodios':ids.filter(x=>x.free).length+' '+esc(C.freeLabel||'gratis')+' · '+ids.length+' en total'}</span></div><div class="grid">${ids.map(extraCard).join('')}</div>`}).join('')}
   ${adSlot()}`;
 }
 function extra(id){
-  const x=(C.extras||[]).find(e=>e.id===id); if(!x||!x.free||!x.yt) return extras();
+  const x=(C.extras||[]).find(e=>e.id===id); if(!x||!(x.free||C.extrasRelease)||!x.yt) return extras();
   $("#app").innerHTML = `<div class="lesson-head"><div><a class="crumb" href="#extras">← ${esc(C.extrasTitle||'Vocabulario y Podcast')}</a> · <span class="crumb">${esc(x.series)}</span><h1>${esc(x.title)}</h1></div></div>
   <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(x.yt)}" title="${esc(x.title)}" allowfullscreen loading="lazy"></iframe></div>
   <h2>${esc(C.wantAll||'¿Quieres ver la serie completa? Apóyanos en Ko-fi')}</h2>${tiersBox()}<p>${memberBtn('red')}</p>`;
