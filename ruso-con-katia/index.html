@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ruso con Katia — Curso de ruso gratis con videos y cuestionarios</title>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4446230064582956" crossorigin="anonymous"></script>
 <meta name="description" content="Aprende ruso gratis con Katia: 52 videos cortos desde el alfabeto, con cuestionarios interactivos por tema, vocabulario y pronunciación.">
 <link rel="icon" href="favicon.png">
 <link rel="alternate" hreflang="es" href="https://rusoconkatia.github.io/ruso-con-katia/">
@@ -13,6 +12,7 @@
 <link rel="alternate" hreflang="pt" href="https://rusoconkatia.github.io/ruso-con-katia/pt/">
 <link rel="alternate" hreflang="fr" href="https://rusoconkatia.github.io/ruso-con-katia/fr/">
 <link rel="alternate" hreflang="de" href="https://rusoconkatia.github.io/ruso-con-katia/de/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4446230064582956" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -30,6 +30,13 @@ header{position:sticky;top:0;z-index:5;background:var(--cream);border-bottom:1px
 .btn.ghost:hover{background:var(--soft-blue)}
 .btn.red{background:var(--red);color:#fff}
 .btn.blue{background:var(--blue);color:#fff}
+.btn.gold{background:var(--gold);color:#fff}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0 26px}
+.tier{background:#fff;border-radius:20px;padding:18px;text-align:center;border:1.5px solid var(--line)}
+.tier.hot{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tier b{display:block;font-size:34px;color:var(--red)}.tier.hot b{color:#fff}
+.tier small{display:block;opacity:.8}
+.card.members{opacity:.75}
 .btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
 main{max-width:1120px;margin:0 auto;padding:24px 20px 60px}
 .hero{display:grid;grid-template-columns:1.3fr .9fr;gap:40px;align-items:center;padding:28px 0 36px}
@@ -114,6 +121,7 @@ footer .in{max-width:1120px;margin:0 auto;padding:22px 20px;display:flex;gap:16p
   <nav>
     <a class="btn ghost" href="#inicio">Inicio</a>
     <a class="btn ghost" href="#curso">Curso</a>
+    <a class="btn ghost" id="nav-extras" href="#extras" style="display:none">Vocabulario y Podcast</a>
     <a class="btn red" id="sub-top" target="_blank" rel="noopener">▶ Suscríbete</a>
     <select class="langsel" aria-label="Idioma" onchange="location.href=this.value"><option value="./" selected>Español</option><option value="en/">English</option><option value="it/">Italiano</option><option value="pt/">Português</option><option value="fr/">Français</option><option value="de/">Deutsch</option></select>
   </nav>
@@ -132,7 +140,9 @@ const store = { get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d
                 set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)) } catch(e){} } };
 document.getElementById("yr").textContent = new Date().getFullYear();
 if (C.youtubeChannel) $("#sub-top").href = C.youtubeChannel; else $("#sub-top").style.display="none";
+if (C.extras && C.extras.length) $("#nav-extras").style.display="";
 function go(h){ location.hash = h }
+const memberBtn = (cls) => C.memberUrl ? `<a class="btn ${cls||'gold'}" href="${esc(C.memberUrl)}" target="_blank" rel="noopener">${esc(C.memberLabel||'⭐')}</a>` : '';
 
 // ---------- AdSense (solo si está configurado) ----------
 let adsLoaded = false;
@@ -187,7 +197,8 @@ function home(){
     <p>${L.heroP}</p>
     <div class="cta"><a class="btn blue" href="#v-${D[0]?.id}">${L.startAlpha}</a>
       ${C.youtubeChannel?`<a class="btn line" href="${esc(C.youtubeChannel)}" target="_blank" rel="noopener">${L.seeChannel}</a>`:''}
-      ${C.donateUrl ? `<a class="btn line" href="${esc(C.donateUrl)}" target="_blank" rel="noopener">${esc(C.donateLabel)}</a>` : ''}</div>
+      ${C.donateUrl ? `<a class="btn line" href="${esc(C.donateUrl)}" target="_blank" rel="noopener">${esc(C.donateLabel)}</a>` : ''}
+      ${memberBtn()}</div>
   </div><div class="katia"><img src="katia.jpg" alt="${L.katiaAlt}"><span class="tag">Катя · Katia</span><span class="bubble">Привет!</span></div></section>
   ${banner()}
   <div class="stats"><div class="stat"><b>${D.length}</b><span>${L.sVideos}</span></div><div class="stat"><b>18</b><span>${L.sLessons}</span></div>
@@ -263,6 +274,29 @@ function pick(k){
   $("#nx").style.visibility="visible";
 }
 
+
+// ---------- Vocabulario y Podcast (episodios gratis + serie completa en Ko-fi) ----------
+function tiersBox(){ return `<div class="tiers">${(C.tiers||[]).map((t,k)=>`<div class="tier ${k===1?'hot':''}"><strong>${esc(t.name)}</strong><b>${esc(t.price)}</b><small>${esc(t.per||'')}</small><p>${esc(t.desc)}</p></div>`).join('')}</div>` }
+function extraCard(x){
+  if(!x.free) return `<a class="card members" href="${esc(C.memberUrl||'#')}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><small>${esc(x.series)}</small><strong>${esc(x.title)}</strong><div class="meta"><span class="pill">🔒 ${esc(C.membersOnly||'Solo miembros')}</span></div></a>`;
+  if(!x.yt) return `<div class="card locked"><small>${esc(x.series)}</small><strong>${esc(x.title)}</strong><div class="meta"><span class="pill">${esc(C.freeSoon||'Gratis · próximamente')}</span></div></div>`;
+  return `<div class="card" onclick="go('#x-${x.id}')"><small>${esc(x.series)}</small><strong>${esc(x.title)}</strong><div class="meta"><span class="pill done">${esc(C.freeLabel||'Gratis')}</span>▶ video</div></div>`;
+}
+function extras(){
+  const X=C.extras||[], ser=[...new Set(X.map(x=>x.series))];
+  $("#app").innerHTML = `<h1 style="font-size:40px;margin:6px 0">${esc(C.extrasTitle||'Vocabulario y Podcast')}</h1>
+  <p style="color:var(--muted);margin:0 0 6px">${esc(C.extrasIntro||'')}</p>
+  ${tiersBox()}<p>${memberBtn('red')}</p>
+  ${ser.map(s=>{const ids=X.filter(x=>x.series===s);return `<div class="group-title"><h3>${esc(s)}</h3><span>${ids.filter(x=>x.free).length} ${esc(C.freeLabel||'gratis')} · ${ids.length} en total</span></div><div class="grid">${ids.map(extraCard).join('')}</div>`}).join('')}
+  ${adSlot()}`;
+}
+function extra(id){
+  const x=(C.extras||[]).find(e=>e.id===id); if(!x||!x.free||!x.yt) return extras();
+  $("#app").innerHTML = `<div class="lesson-head"><div><a class="crumb" href="#extras">← ${esc(C.extrasTitle||'Vocabulario y Podcast')}</a> · <span class="crumb">${esc(x.series)}</span><h1>${esc(x.title)}</h1></div></div>
+  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(x.yt)}" title="${esc(x.title)}" allowfullscreen loading="lazy"></iframe></div>
+  <h2>${esc(C.wantAll||'¿Quieres ver la serie completa? Apóyanos en Ko-fi')}</h2>${tiersBox()}<p>${memberBtn('red')}</p>`;
+}
+
 function privacy(){ $("#app").innerHTML = `<div class="legal"><h1>${L.privTitle}</h1>
   <p>${L.priv1}</p>
   <p>${L.priv2}</p>
@@ -279,6 +313,8 @@ function route(){
   if(h.startsWith("#v-")) return lesson(decodeURIComponent(h.slice(3)));
   if(h.startsWith("#v/")) return lesson(decodeURIComponent(h.slice(3)));
   if(h==="#curso") return course();
+  if(h==="#extras") return extras();
+  if(h.startsWith("#x-")) return extra(decodeURIComponent(h.slice(3)));
   if(h==="#privacidad") return privacy();
   if(h==="#acerca") return about();
   home();

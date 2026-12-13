@@ -38,5 +38,9 @@ window.SITE_CONFIG = {
   donateUrl: "https://ko-fi.com/rusoconkatia",
   donateLabel: "☕ Buy me a coffee",
 
+  // Membresía en Ko-fi (botón «Hazte miembro»). Vacío = no se muestra.
+  memberUrl: "https://ko-fi.com/rusoconkatia/tiers",
+  memberLabel: "⭐ Become a member",
+
   contactEmail: ""
 };
