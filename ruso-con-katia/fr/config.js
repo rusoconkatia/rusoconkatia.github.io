@@ -31,7 +31,7 @@ window.SITE_CONFIG = {
 
   // Google AdSense: cuando te aprueben, pega aquí tu ID (ca-pub-XXXXXXXXXXXXXXXX)
   // y el ID de un bloque de anuncios. Mientras esté vacío, no se muestra ningún anuncio.
-  adsenseClient: "",
+  adsenseClient: "ca-pub-4446230064582956",
   adsenseSlot: "",
 
   // Donaciones (Ko-fi, Patreon, Yape/Plin, etc.). Vacío = no se muestra el botón.
