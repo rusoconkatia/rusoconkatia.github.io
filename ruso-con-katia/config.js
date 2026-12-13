@@ -28,7 +28,7 @@ window.SITE_CONFIG = {
   // Fecha y hora (Lima) en que cada video se publica en YouTube. La página abre cada
   // video a esa misma hora. Ejemplo: "01-2": ""
   publish: {
-    "03-2": "2026-12-13T10:15:00-05:00",
+    "03-2": "2027-12-31T10:15:00-05:00",
     "04-1": "2026-12-16T10:00:00-05:00",
     "04-2": "2026-12-16T10:15:00-05:00",
     "05-2": "2026-12-19T10:15:00-05:00",
