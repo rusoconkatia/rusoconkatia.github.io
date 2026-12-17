@@ -12,12 +12,12 @@ window.SITE_CONFIG = {
   youtubeChannel: "https://www.youtube.com/@RusoconKatia",
 
   // ID de cada video de YouTube (lo que va después de "watch?v=").
-  // Ejemplo: "00-1": "". Si está vacío, la página muestra «Próximamente».
+  // Ejemplo: "00-1": "AVj9sQDvahs". Si está vacío, la página muestra «Próximamente».
   videos: {
     "00-1": "", "00-2": "7q3sJbnAKIM", "00-3": "jVo6UhO4-CQ",
     "01-1": "cJfUKjm3HlE", "01-2": "driIv5ySdWQ", "02-1": "1e_pKEG1pEQ", "02-2": "I5A-xmDjKMo", "03-1": "NQLyMN1Zx1k", "03-2": "L3IWhLbvH1A",
     "04-1": "Oj1J25H4FI4", "04-2": "sigUrwF86xk", "05-1": "j_4kclOiBYE", "05-2": "8lEx8lQBxl8", "06-1": "JeNFGAiviDI", "06-2": "84HI6qUiIQQ",
-    "07-1": "MUMOaWuHfT0", "07-2": "", "07-3": "", "08-1": "", "08-2": "", "08-3": "",
+    "07-1": "MUMOaWuHfT0", "07-2": "C4s1U6eEdS0", "07-3": "EGIIjn7tWjY", "08-1": "dZrSC-cpMPw", "08-2": "zSPFTrC9p6k", "08-3": "",
     "09-1": "", "09-2": "", "09-3": "", "10-1": "", "10-2": "", "10-3": "",
     "11-1": "", "11-2": "", "11-3": "", "12-1": "", "12-2": "", "12-3": "",
     "13-1": "", "13-2": "", "13-3": "", "14-1": "", "14-2": "", "14-3": "",
@@ -28,6 +28,7 @@ window.SITE_CONFIG = {
   // Fecha y hora (Lima) en que cada video se publica en YouTube. La página abre cada
   // video a esa misma hora. Ejemplo: "01-2": ""
   publish: {
+    "00-1": "2026-12-17T18:00:00-05:00",
     "00-2": "2026-12-14T10:15:00-05:00",
     "00-3": "2026-12-14T10:30:00-05:00",
     "01-1": "2026-12-14T18:00:00-05:00",
@@ -42,7 +43,11 @@ window.SITE_CONFIG = {
     "05-2": "2026-12-19T10:15:00-05:00",
     "06-1": "2026-12-22T10:00:00-05:00",
     "06-2": "2026-12-22T10:15:00-05:00",
-    "07-1": "2026-12-25T10:00:00-05:00"
+    "07-1": "2026-12-25T10:00:00-05:00",
+    "07-2": "2026-12-25T10:15:00-05:00",
+    "07-3": "2026-12-25T10:30:00-05:00",
+    "08-1": "2026-12-28T10:00:00-05:00",
+    "08-2": "2026-12-28T10:15:00-05:00"
   },
 
   // Google AdSense: cuando te aprueben, pega aquí tu ID (ca-pub-XXXXXXXXXXXXXXXX)
