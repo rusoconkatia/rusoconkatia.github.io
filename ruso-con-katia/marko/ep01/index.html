@@ -36,6 +36,11 @@ select{flex:1;min-width:200px;max-width:100%;font:500 18px "Fira Sans",sans-seri
 .msg{font-size:15px;font-weight:600;margin-top:6px}
 .ok .msg{color:var(--green)}.bad .msg{color:var(--red)}
 .score{font-weight:700;font-size:18px;margin:10px 0}
+.ru select{flex:none;min-width:0;width:auto;max-width:100%;font:600 19px "Fira Sans",sans-serif;padding:6px 8px;margin:2px 2px;vertical-align:baseline;border:2px solid var(--gold)}
+.ru select.ok{border-color:var(--green);background:var(--soft-green)}
+.ru select.bad{border-color:var(--red);background:var(--soft-red)}
+.hide{display:none}
+.mean{color:var(--ink);font-size:17px}
 </style>
 </head>
 <body>
@@ -46,30 +51,30 @@ select{flex:1;min-width:200px;max-width:100%;font:500 18px "Fira Sans",sans-seri
 <p class="sub" id="s"></p>
 <div class="video" id="video">El video se publica pronto en YouTube.</div>
 
-<h2>1. Escucha y repite</h2>
-<p class="tip">Pulsa «Despacio» para oír cada frase lentamente y repítela en voz alta. No hace falta saber leer ruso: debajo va cómo se lee.</p>
+<h2>1. Escucha y completa</h2>
+<p class="tip">Pulsa «Despacio» para oír la frase lentamente. Debajo está la frase completa: elige en el menú la palabra que falta. Entre paréntesis va cómo se lee.</p>
+<div class="score" id="score"></div>
 <div id="lines"></div>
 
-<h2>2. ¿Qué significa?</h2>
-<p class="tip">Pulsa ▶ para oír la palabra y elige su significado en el menú.</p>
-<div class="score" id="score"></div>
+<h2>2. Vocabulario</h2>
+<p class="tip">Pulsa ▶ para oír cada palabra.</p>
 <div id="words"></div>
 </main>
 <script>
 const D={"title": "Ма́рко в Москве́ · Се́рия 1 · Приве́т, Москва́!", "sub": "Episodio 1 · ¡Hola, Moscú! — Alfabeto: letras amigas y falsas amigas", "yt": "uDXF8M3T85g",
 "lines": [
 {"who": "Объявле́ние · Anuncio", "ru": "Уважа́емые пассажи́ры, добро́ пожа́ловать в Москву́!", "tr": "uvazháyemie pasazhíry, dabró pazhálavat v Maskvú", "es": "Estimados pasajeros, ¡bienvenidos a Moscú!", "a": "audio/l01.mp3", "part": "1"},
-{"who": "Ма́рко · Marco", "ru": "Метро́!", "tr": "metró", "es": "¡Metro!", "a": "audio/l02.mp3", "part": ""},
-{"who": "Ма́рко · Marco", "ru": "Ка́сса!", "tr": "kása", "es": "¡Caja! (boletería)", "a": "audio/l03.mp3", "part": ""},
-{"who": "Ма́рко · Marco", "ru": "Рестора́н!", "tr": "restarán", "es": "¡Restaurante!", "a": "audio/l04.mp3", "part": ""},
-{"who": "Ди́ма · Dima", "ru": "Приве́т! Ты Ма́рко?", "tr": "privyét! ty Márka?", "es": "¡Hola! ¿Tú eres Marco?", "a": "audio/l05.mp3", "part": ""},
+{"who": "Ма́рко · Marco", "ru": "Метро́!", "tr": "metró", "es": "¡Metro!", "a": "audio/l02.mp3", "blank": [0], "part": ""},
+{"who": "Ма́рко · Marco", "ru": "Ка́сса!", "tr": "kása", "es": "¡Caja! (boletería)", "a": "audio/l03.mp3", "blank": [0], "part": ""},
+{"who": "Ма́рко · Marco", "ru": "Рестора́н!", "tr": "restarán", "es": "¡Restaurante!", "a": "audio/l04.mp3", "blank": [0], "part": ""},
+{"who": "Ди́ма · Dima", "ru": "Приве́т! Ты Ма́рко?", "tr": "privyét! ty Márka?", "es": "¡Hola! ¿Tú eres Marco?", "a": "audio/l05.mp3", "blank": [0], "part": ""},
 {"who": "Ма́рко · Marco", "ru": "Да! Я Ма́рко.", "tr": "da! ya Márka", "es": "¡Sí! Soy Marco.", "a": "audio/l06.mp3", "part": ""},
-{"who": "Ди́ма · Dima", "ru": "Я Ди́ма, брат Ка́ти.", "tr": "ya Dima, brat Káti", "es": "Soy Dima, el hermano de Katia.", "a": "audio/l07.mp3", "part": ""},
-{"who": "Ди́ма · Dima", "ru": "Такси́ там!", "tr": "taksí tam", "es": "¡El taxi está allá!", "a": "audio/l08.mp3", "part": ""},
-{"who": "Ди́ма · Dima", "ru": "Ну что, пое́хали!", "tr": "nu shto, payéjali", "es": "¡Bueno, vámonos!", "a": "audio/l09.mp3", "part": "2"},
-{"who": "Ма́рко · Marco", "ru": "Пое́хали!", "tr": "payéjali", "es": "¡Vámonos! (como dijo Gagarin)", "a": "audio/l10.mp3", "part": ""},
-{"who": "Ди́ма · Dima", "ru": "Алло́? Ка́тя? Да, он здесь.", "tr": "aló? Kátia? da, on zdyes", "es": "¿Aló? ¿Katia? Sí, está aquí.", "a": "audio/l11.mp3", "part": "3"},
-{"who": "Ди́ма · Dima", "ru": "Что? Пробле́ма на стро́йке?", "tr": "shto? prabléma na stróike?", "es": "¿Qué? ¿Un problema en la obra?", "a": "audio/l12.mp3", "part": ""}],
+{"who": "Ди́ма · Dima", "ru": "Я Ди́ма, брат Ка́ти.", "tr": "ya Dima, brat Káti", "es": "Soy Dima, el hermano de Katia.", "a": "audio/l07.mp3", "blank": [2], "part": ""},
+{"who": "Ди́ма · Dima", "ru": "Такси́ там!", "tr": "taksí tam", "es": "¡El taxi está allá!", "a": "audio/l08.mp3", "blank": [0, 1], "part": ""},
+{"who": "Ди́ма · Dima", "ru": "Ну что, пое́хали!", "tr": "nu shto, payéjali", "es": "¡Bueno, vámonos!", "a": "audio/l09.mp3", "blank": [2], "part": "2"},
+{"who": "Ма́рко · Marco", "ru": "Пое́хали!", "tr": "payéjali", "es": "¡Vámonos! (como dijo Gagarin)", "a": "audio/l10.mp3", "blank": [0], "part": ""},
+{"who": "Ди́ма · Dima", "ru": "Алло́? Ка́тя? Да, он здесь.", "tr": "aló? Kátia? da, on zdyes", "es": "¿Aló? ¿Katia? Sí, está aquí.", "a": "audio/l11.mp3", "blank": [0], "part": "3"},
+{"who": "Ди́ма · Dima", "ru": "Что? Пробле́ма на стро́йке?", "tr": "shto? prabléma na stróike?", "es": "¿Qué? ¿Un problema en la obra?", "a": "audio/l12.mp3", "blank": [3], "part": ""}],
 "vocab": [["метро́", "metró", "metro", "audio/v01.mp3"], ["ка́сса", "kása", "caja, boletería", "audio/v02.mp3"], ["рестора́н", "restarán", "restaurante", "audio/v03.mp3"], ["такси́", "taksí", "taxi", "audio/v04.mp3"], ["приве́т", "privyét", "hola", "audio/v05.mp3"], ["брат", "brat", "hermano", "audio/v06.mp3"], ["там", "tam", "allá", "audio/v07.mp3"], ["Ну что, пое́хали!", "nu shto, payéjali", "¡Bueno, vámonos!", "audio/v08.mp3"], ["алло́", "aló", "aló (al teléfono)", "audio/v09.mp3"], ["стро́йка", "stróika", "obra de construcción", "audio/v10.mp3"]]};
 const $=id=>document.getElementById(id);
 $('t').textContent=D.title;$('s').textContent=D.sub;
@@ -79,24 +84,31 @@ let now=null;
 function play(a,rate){if(now){now.pause()}now=a;a.playbackRate=rate;a.preservesPitch=true;a.currentTime=0;a.play()}
 function mix(arr,seed){const a=arr.slice();let s=seed*9301+49297;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
-// 1) Frases: despacio o a velocidad normal
-D.lines.forEach(l=>{const d=document.createElement('div');d.className='line';
-  d.innerHTML='<div class="ru">'+esc(l.ru)+'</div><div class="tr">Se lee: '+esc(l.tr)+'</div><div class="es">'+esc(l.es)+'</div>'+
-   '<div class="btns"><button class="btn slow">🐢 Despacio</button><button class="btn">▶ Normal</button></div>';
+// 1) Frases: se oyen despacio o normal y se elige la palabra del vocabulario que falta
+const split=w=>{const m=w.match(/^(.*?)([.,!?…]*)$/);return [m[1],m[2]]};
+const pool=[];D.lines.forEach(l=>{const ru=l.ru.split(' '),tr=l.tr.split(' ');(l.blank||[]).forEach(k=>{const w=split(ru[k])[0],r=split(tr[k])[0];if(!pool.some(p=>p[0].toLowerCase()===w.toLowerCase()))pool.push([w,r])})});
+const blanks=[];
+D.lines.forEach((l,i)=>{const d=document.createElement('div');d.className='line';const ru=l.ru.split(' '),tr=l.tr.split(' ');
+  const html=ru.map((w,k)=>{if(!(l.blank||[]).includes(k))return esc(w);const [core,punct]=split(w);
+    const others=mix(pool.filter(p=>p[0].toLowerCase()!==core.toLowerCase()),i*7+k+1).slice(0,3);
+    const opts=mix([[core,split(tr[k])[0]]].concat(others),i*5+k+2);
+    return '<select data-ok="'+esc(core)+'" aria-label="Elige la palabra"><option value="">elige…</option>'+opts.map(o=>'<option value="'+esc(o[0])+'">'+esc(o[0])+' ('+esc(o[1])+')</option>').join('')+'</select>'+esc(punct)}).join(' ');
+  const has=(l.blank||[]).length>0;
+  d.innerHTML='<div class="btns" style="margin:0 0 10px"><button class="btn slow">🐢 Despacio</button><button class="btn">▶ Normal</button></div>'+
+   '<div class="ru">'+html+'</div><div class="es">'+esc(l.es)+'</div><div class="tr'+(has?' hide':'')+'">Se lee: '+esc(l.tr)+'</div><div class="msg"></div>';
   const a=new Audio(l.a);const b=d.querySelectorAll('button');b[0].onclick=()=>play(a,0.6);b[1].onclick=()=>play(a,1);
+  const sels=[...d.querySelectorAll('select')];sels.forEach(sel=>{const it={ok:false};blanks.push(it);
+    sel.onchange=()=>{if(!sel.value){return}it.ok=sel.value===sel.dataset.ok;sel.classList.toggle('ok',it.ok);sel.classList.toggle('bad',!it.ok);
+      const all=sels.every(x=>x.value===x.dataset.ok);d.classList.toggle('ok',all);d.querySelector('.tr').classList.toggle('hide',!all);
+      d.querySelector('.msg').textContent=all?'¡Correcto!':(it.ok?'':'No es esa. Escucha otra vez.');d.classList.toggle('bad',!it.ok);score()}});
   $('lines').appendChild(d)});
-
-// 2) Vocabulario: oír la palabra y elegir su significado
-const meanings=D.vocab.map(v=>v[2]);
-D.vocab.forEach((v,i)=>{const d=document.createElement('div');d.className='line';
-  d.innerHTML='<div class="row"><button class="play" aria-label="Escuchar">▶</button><div class="word"><div class="ru">'+esc(v[0])+'</div><div class="tr">'+esc(v[1])+'</div></div>'+
-   '<select><option value="">Elige el significado…</option>'+mix(meanings,i+3).map(m=>'<option>'+esc(m)+'</option>').join('')+'</select></div><div class="msg"></div>';
-  const a=new Audio(v[3]);d.querySelector('.play').onclick=()=>play(a,1);const sel=d.querySelector('select');
-  sel.onchange=()=>{if(!sel.value){return}const ok=sel.value===v[2];v.ok=ok;d.classList.toggle('ok',ok);d.classList.toggle('bad',!ok);
-    d.querySelector('.msg').textContent=ok?'¡Correcto!':'No es esa. Prueba otra vez.';score()};
-  $('words').appendChild(d)});
-function score(){$('score').textContent='Correctas: '+D.vocab.filter(v=>v.ok).length+' / '+D.vocab.length}
+function score(){$('score').textContent='Correctas: '+blanks.filter(x=>x.ok).length+' / '+blanks.length}
 score();
+
+// 2) Vocabulario: lista para escuchar
+D.vocab.forEach(v=>{const d=document.createElement('div');d.className='line';
+  d.innerHTML='<div class="row"><button class="play" aria-label="Escuchar">▶</button><div class="word"><div class="ru">'+esc(v[0])+'</div><div class="tr">'+esc(v[1])+'</div></div><div class="mean">'+esc(v[2])+'</div></div>';
+  const a=new Audio(v[3]);d.querySelector('.play').onclick=()=>play(a,1);$('words').appendChild(d)});
 </script>
 </body>
 </html>
