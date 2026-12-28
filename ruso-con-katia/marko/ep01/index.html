@@ -12,48 +12,30 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:"Fira Sans",system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
 .stripe{height:6px;background:linear-gradient(#fff 0 33%,var(--blue) 33% 66%,var(--red) 66%)}
-main{max-width:860px;margin:0 auto;padding:20px 16px 80px}
+main{max-width:760px;margin:0 auto;padding:20px 16px 80px}
 a{color:var(--blue)}
 h1{font-size:28px;margin:10px 0 4px}
-h2{font-size:20px;margin:26px 0 4px}
+h2{font-size:22px;margin:34px 0 4px}
 .sub{color:var(--muted);margin:0 0 18px}
 .video{aspect-ratio:16/9;background:#1b1f33;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#cfd6ea}
 .video iframe{width:100%;height:100%;border:0}
-.tabs{display:flex;gap:8px;margin:22px 0 12px;flex-wrap:wrap}
-.tabs button,.btn{border:0;border-radius:999px;padding:9px 16px;font:600 15px "Fira Sans",sans-serif;cursor:pointer;background:#fff;color:var(--ink);border:1.5px solid var(--line)}
-.tabs button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
-.part{margin:22px 0 8px;font-weight:700;color:var(--red);font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.tip{font-size:16px;color:var(--muted);margin:4px 0 12px}
 .line{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
 .line.ok{border-color:var(--green);background:var(--soft-green)}
 .line.bad{border-color:var(--red);background:var(--soft-red)}
-.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.who{font-weight:600;color:var(--blue);font-size:14px}
-.play{width:42px;height:42px;border-radius:50%;border:0;background:var(--gold);color:#fff;font-size:17px;cursor:pointer;flex:none}
-select{flex:1;min-width:210px;max-width:100%;font:500 18px "Fira Sans",sans-serif;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
-.es{color:var(--muted);font-size:15px;margin-top:6px}
-.sol{font-size:19px;font-weight:600;margin-top:8px}
-.tr{font-size:15px;color:var(--blue);font-weight:500}
+.ru{font-size:24px;font-weight:700;line-height:1.25}
+.tr{font-size:16px;color:var(--blue);font-weight:500}
+.es{color:var(--muted);font-size:16px}
+.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{border:1.5px solid var(--line);border-radius:999px;padding:9px 18px;font:600 16px "Fira Sans",sans-serif;cursor:pointer;background:#fff;color:var(--ink)}
+.btn.slow{background:var(--gold);border-color:var(--gold);color:#fff}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.play{width:46px;height:46px;border-radius:50%;border:0;background:var(--gold);color:#fff;font-size:18px;cursor:pointer;flex:none}
+.word{min-width:150px}
+select{flex:1;min-width:200px;max-width:100%;font:500 18px "Fira Sans",sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
 .msg{font-size:15px;font-weight:600;margin-top:6px}
 .ok .msg{color:var(--green)}.bad .msg{color:var(--red)}
-.hide{display:none}
 .score{font-weight:700;font-size:18px;margin:10px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
-.let{text-align:center}
-.let .big{font-size:56px;font-weight:700;line-height:1.1}
-.let select{width:100%;min-width:0;margin-top:6px}
-.word .big{font-size:30px;font-weight:700;letter-spacing:.04em;min-width:190px}
-table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
-td{padding:10px 12px;border-bottom:1px solid var(--line);font-size:17px}
-td:first-child{font-weight:600}
-td.trc{color:var(--blue);font-size:15px}
-.tip{font-size:15px;color:var(--muted);margin:4px 0 10px}
-.slot{flex:1;min-width:210px;min-height:58px;border:1.5px dashed #cfc6b8;border-radius:10px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#fff}
-.slot:empty::before{content:"Toca las palabras en orden…";color:#a39a8e;font-size:15px;padding:0 6px}
-.bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.tile{border:1.5px solid var(--line);border-bottom-width:3px;border-radius:12px;background:var(--cream);padding:5px 12px;cursor:pointer;font:600 19px "Fira Sans",sans-serif;color:var(--ink);text-align:center;line-height:1.15}
-.tile small{display:block;font:500 12px "Fira Sans",sans-serif;color:var(--blue)}
-.slot .tile{background:var(--soft-blue);border-color:#c5d2ef}
-.mini{border:0;background:none;color:var(--muted);font:500 14px "Fira Sans",sans-serif;cursor:pointer;text-decoration:underline;padding:4px}
 </style>
 </head>
 <body>
@@ -63,35 +45,15 @@ td.trc{color:var(--blue);font-size:15px}
 <h1 id="t"></h1>
 <p class="sub" id="s"></p>
 <div class="video" id="video">El video se publica pronto en YouTube.</div>
-<div class="tabs">
-  <button class="on" data-m="elige">👂 Escucha y elige</button>
-  <button data-m="ordena">🧩 Ordena la frase</button>
-  <button data-m="letras">🔤 Letras</button>
-  <button data-m="read">📖 Transcripción</button>
-  <button data-m="vocab">📚 Vocabulario</button>
-</div>
-<div id="elige">
-  <p class="tip">No necesitas saber ruso todavía. Pulsa ▶, escucha y elige en el menú la frase que oíste. Entre paréntesis va cómo se lee.</p>
-  <div class="score" id="score"></div>
-  <div id="lines"></div>
-  <button class="btn" id="reset">Empezar de nuevo</button>
-</div>
-<div id="ordena" class="hide">
-  <p class="tip">Pulsa ▶ y arma la frase tocando las palabras en orden. Si te equivocas, toca una palabra ya colocada para devolverla. Debajo de cada palabra va cómo se lee; sobran dos palabras en cada frase.</p>
-  <div class="score" id="score3"></div>
-  <div id="builds"></div>
-</div>
-<div id="letras" class="hide">
-  <h2>¿Cómo suena cada letra?</h2>
-  <p class="tip">Cinco letras suenan igual que en español. Otras cuatro se parecen a letras nuestras, pero suenan distinto: son las «falsas amigas».</p>
-  <div class="score" id="score2"></div>
-  <div class="grid" id="lets"></div>
-  <h2>¿Qué dice el cartel?</h2>
-  <p class="tip">Lee la palabra letra por letra, como Marco en el aeropuerto, y elige qué significa.</p>
-  <div id="words"></div>
-</div>
-<div id="read" class="hide"></div>
-<div id="vocab" class="hide"></div>
+
+<h2>1. Escucha y repite</h2>
+<p class="tip">Pulsa «Despacio» para oír cada frase lentamente y repítela en voz alta. No hace falta saber leer ruso: debajo va cómo se lee.</p>
+<div id="lines"></div>
+
+<h2>2. ¿Qué significa?</h2>
+<p class="tip">Pulsa ▶ para oír la palabra y elige su significado en el menú.</p>
+<div class="score" id="score"></div>
+<div id="words"></div>
 </main>
 <script>
 const D={"title": "Ма́рко в Москве́ · Се́рия 1 · Приве́т, Москва́!", "sub": "Episodio 1 · ¡Hola, Moscú! — Alfabeto: letras amigas y falsas amigas", "yt": "uDXF8M3T85g",
@@ -108,89 +70,33 @@ const D={"title": "Ма́рко в Москве́ · Се́рия 1 · Прив�
 {"who": "Ма́рко · Marco", "ru": "Пое́хали!", "tr": "payéjali", "es": "¡Vámonos! (como dijo Gagarin)", "a": "audio/l10.mp3", "part": ""},
 {"who": "Ди́ма · Dima", "ru": "Алло́? Ка́тя? Да, он здесь.", "tr": "aló? Kátia? da, on zdyes", "es": "¿Aló? ¿Katia? Sí, está aquí.", "a": "audio/l11.mp3", "part": "3"},
 {"who": "Ди́ма · Dima", "ru": "Что? Пробле́ма на стро́йке?", "tr": "shto? prabléma na stróike?", "es": "¿Qué? ¿Un problema en la obra?", "a": "audio/l12.mp3", "part": ""}],
-"letters": [["А","a","Igual que en español."],["К","k","Igual que nuestra k."],["М","m","Igual que en español."],["О","o","Igual que en español (con acento)."],["Т","t","Igual que en español."],
-["Е","ye","Parece una E, pero suena «ye»."],["Р","r","Parece una P, pero es la r."],["С","s","Parece una C, pero siempre suena s."],["Н","n","Parece una H, pero es la n."]],
-"sounds": ["a","e","ye","k","m","n","o","p","r","s","t","no suena"],
-"words": [["МЕТРО́","metro"],["КА́ССА","caja, boletería"],["РЕСТОРА́Н","restaurante"],["ТАКСИ́","taxi"],["БРАТ","hermano"],["ТАМ","allá"]],
-"vocab": [["метро́","metró","metro"],["ка́сса","kása","caja, boletería"],["рестора́н","restarán","restaurante"],["такси́","taksí","taxi"],["приве́т","privyét","hola"],["брат","brat","hermano"],["там","tam","allá"],["Ну что, пое́хали!","nu shto, payéjali","¡Bueno, vámonos!"],["алло́","aló","aló (al teléfono)"],["стро́йка","stróika","obra de construcción"]],
-"parts": {"1": "Vida diaria", "2": "Así se dice", "3": "Novela"}};
+"vocab": [["метро́", "metró", "metro", "audio/v01.mp3"], ["ка́сса", "kása", "caja, boletería", "audio/v02.mp3"], ["рестора́н", "restarán", "restaurante", "audio/v03.mp3"], ["такси́", "taksí", "taxi", "audio/v04.mp3"], ["приве́т", "privyét", "hola", "audio/v05.mp3"], ["брат", "brat", "hermano", "audio/v06.mp3"], ["там", "tam", "allá", "audio/v07.mp3"], ["Ну что, пое́хали!", "nu shto, payéjali", "¡Bueno, vámonos!", "audio/v08.mp3"], ["алло́", "aló", "aló (al teléfono)", "audio/v09.mp3"], ["стро́йка", "stróika", "obra de construcción", "audio/v10.mp3"]]};
 const $=id=>document.getElementById(id);
 $('t').textContent=D.title;$('s').textContent=D.sub;
-if(D.yt&&(!D.ytFrom||Date.now()>=Date.parse(D.ytFrom))){$('video').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+D.yt+'" allowfullscreen></iframe>'}
+if(D.yt){$('video').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+D.yt+'" allowfullscreen></iframe>'}
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-// orden estable pero distinto en cada fila
+let now=null;
+function play(a,rate){if(now){now.pause()}now=a;a.playbackRate=rate;a.preservesPitch=true;a.currentTime=0;a.play()}
 function mix(arr,seed){const a=arr.slice();let s=seed*9301+49297;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function menu(options,placeholder){return '<select><option value="">'+esc(placeholder)+'</option>'+options.map(o=>'<option value="'+esc(o[0])+'">'+esc(o[1])+'</option>').join('')+'</select>'}
 
-// 1) Escucha y elige
-const L=$('lines');
-D.lines.forEach((l,i)=>{
-  if(l.part){L.insertAdjacentHTML('beforeend','<div class="part">Parte '+l.part+' · '+esc(D.parts[l.part])+'</div>')}
-  const others=mix(D.lines.filter((x,j)=>j!==i&&x.ru!==l.ru),i+1).slice(0,3);
-  const opts=mix([l].concat(others),i+7).map(x=>[x.ru,x.ru+'  ('+x.tr+')']);
-  const d=document.createElement('div');d.className='line';d.innerHTML=
-   '<div class="who">'+esc(l.who)+'</div><div class="top"><button class="play" title="Escuchar" aria-label="Escuchar">▶</button>'+menu(opts,'¿Qué oíste? Elige…')+'</div>'+
-   '<div class="msg"></div><div class="after hide"><div class="sol">'+esc(l.ru)+'</div><div class="tr">Se lee: '+esc(l.tr)+'</div><div class="es">'+esc(l.es)+'</div></div>';
-  const a=new Audio(l.a);d.querySelector('.play').onclick=()=>{a.currentTime=0;a.play()};
-  const sel=d.querySelector('select');
-  sel.onchange=()=>{if(!sel.value){return}const ok=sel.value===l.ru;l.ok=ok;d.classList.toggle('ok',ok);d.classList.toggle('bad',!ok);
-    d.querySelector('.msg').textContent=ok?'¡Correcto!':'No es esa. Escucha otra vez y prueba de nuevo.';d.querySelector('.after').classList.toggle('hide',!ok);score()};
-  L.appendChild(d);l.el=d;
-});
-function score(){$('score').textContent='Correctas: '+D.lines.filter(l=>l.ok).length+' / '+D.lines.length}
-$('reset').onclick=()=>{D.lines.forEach(l=>{l.ok=false;l.el.className='line';l.el.querySelector('select').value='';l.el.querySelector('.msg').textContent='';l.el.querySelector('.after').classList.add('hide')});score();window.scrollTo({top:$('elige').offsetTop-20,behavior:'smooth'})};
+// 1) Frases: despacio o a velocidad normal
+D.lines.forEach(l=>{const d=document.createElement('div');d.className='line';
+  d.innerHTML='<div class="ru">'+esc(l.ru)+'</div><div class="tr">Se lee: '+esc(l.tr)+'</div><div class="es">'+esc(l.es)+'</div>'+
+   '<div class="btns"><button class="btn slow">🐢 Despacio</button><button class="btn">▶ Normal</button></div>';
+  const a=new Audio(l.a);const b=d.querySelectorAll('button');b[0].onclick=()=>play(a,0.6);b[1].onclick=()=>play(a,1);
+  $('lines').appendChild(d)});
+
+// 2) Vocabulario: oír la palabra y elegir su significado
+const meanings=D.vocab.map(v=>v[2]);
+D.vocab.forEach((v,i)=>{const d=document.createElement('div');d.className='line';
+  d.innerHTML='<div class="row"><button class="play" aria-label="Escuchar">▶</button><div class="word"><div class="ru">'+esc(v[0])+'</div><div class="tr">'+esc(v[1])+'</div></div>'+
+   '<select><option value="">Elige el significado…</option>'+mix(meanings,i+3).map(m=>'<option>'+esc(m)+'</option>').join('')+'</select></div><div class="msg"></div>';
+  const a=new Audio(v[3]);d.querySelector('.play').onclick=()=>play(a,1);const sel=d.querySelector('select');
+  sel.onchange=()=>{if(!sel.value){return}const ok=sel.value===v[2];v.ok=ok;d.classList.toggle('ok',ok);d.classList.toggle('bad',!ok);
+    d.querySelector('.msg').textContent=ok?'¡Correcto!':'No es esa. Prueba otra vez.';score()};
+  $('words').appendChild(d)});
+function score(){$('score').textContent='Correctas: '+D.vocab.filter(v=>v.ok).length+' / '+D.vocab.length}
 score();
-
-// 1b) Ordena la frase: palabras desordenadas que se tocan para colocarlas
-const clean=w=>w.replace(/[.,!?¡¿…«»]/g,'');
-const key=w=>clean(w).toLowerCase().replace(/\u0301/g,'');
-const B=$('builds');
-D.lines.forEach((l,i)=>{
-  if(l.part){B.insertAdjacentHTML('beforeend','<div class="part">Parte '+l.part+' · '+esc(D.parts[l.part])+'</div>')}
-  const ru=l.ru.split(' '),tr=l.tr.split(' ');const target=ru.map(key);
-  const pool=[];D.lines.forEach((x,j)=>{if(j!==i){const a=x.ru.split(' '),b=x.tr.split(' ');a.forEach((w,k)=>{if(!target.includes(key(w))&&!pool.some(p=>key(p[0])===key(w)))pool.push([w,b[k]])})}});
-  const tiles=mix(ru.map((w,k)=>[w,tr[k]]).concat(mix(pool,i+11).slice(0,2)),i+5);
-  const d=document.createElement('div');d.className='line';d.innerHTML=
-   '<div class="who">'+esc(l.who)+'</div><div class="top"><button class="play" title="Escuchar" aria-label="Escuchar">▶</button><div class="slot"></div></div>'+
-   '<div class="bank"></div><div class="msg"></div><div class="after hide"><div class="sol">'+esc(l.ru)+'</div><div class="es">'+esc(l.es)+'</div></div><button class="mini">Borrar</button>';
-  const a=new Audio(l.a);d.querySelector('.play').onclick=()=>{a.currentTime=0;a.play()};
-  const slot=d.querySelector('.slot'),bank=d.querySelector('.bank'),msg=d.querySelector('.msg');const st={ok:false};l.b=st;
-  function check(){const got=[...slot.children].map(t=>t.dataset.k);
-    if(got.length<target.length){d.classList.remove('ok','bad');msg.textContent='';st.ok=false;d.querySelector('.after').classList.add('hide');score3();return}
-    const ok=got.length===target.length&&got.every((g,k)=>g===target[k]);st.ok=ok;d.classList.toggle('ok',ok);d.classList.toggle('bad',!ok);
-    msg.textContent=ok?'¡Correcto!':'Casi. Toca una palabra colocada para quitarla y prueba otro orden.';d.querySelector('.after').classList.toggle('hide',!ok);score3()}
-  tiles.forEach(t=>{const b=document.createElement('button');b.className='tile';b.dataset.k=key(t[0]);b.innerHTML=esc(clean(t[0]))+'<small>'+esc(clean(t[1]))+'</small>';
-    b.onclick=()=>{(b.parentElement===bank?slot:bank).appendChild(b);check()};bank.appendChild(b)});
-  d.querySelector('.mini').onclick=()=>{[...slot.children].forEach(t=>bank.appendChild(t));check()};
-  B.appendChild(d);
-});
-function score3(){$('score3').textContent='Correctas: '+D.lines.filter(l=>l.b&&l.b.ok).length+' / '+D.lines.length}
-score3();
-
-// 2) Letras y carteles
-const items=[];
-function quiz(box,cls,big,opts,placeholder,right,note){
-  const d=document.createElement('div');d.className='line '+cls;
-  d.innerHTML=(cls==='word'?'<div class="top"><div class="big">'+esc(big)+'</div>'+menu(opts,placeholder)+'</div>':'<div class="big">'+esc(big)+'</div>'+menu(opts,placeholder))+'<div class="msg"></div>';
-  const it={ok:false};items.push(it);const sel=d.querySelector('select');
-  sel.onchange=()=>{if(!sel.value){return}const ok=sel.value===right;it.ok=ok;d.classList.toggle('ok',ok);d.classList.toggle('bad',!ok);
-    d.querySelector('.msg').textContent=ok?('¡Correcto! '+note):'Casi. Prueba otra vez.';score2()};
-  box.appendChild(d);
-}
-D.letters.forEach(x=>quiz($('lets'),'let',x[0],D.sounds.map(s=>[s,s]),'¿Cómo suena?',x[1],x[2]));
-const meanings=D.words.map(w=>w[1]);
-D.words.forEach((w,i)=>quiz($('words'),'word',w[0],mix(meanings,i+3).map(m=>[m,m]),'¿Qué significa?',w[1],''));
-function score2(){$('score2').textContent='Correctas: '+items.filter(x=>x.ok).length+' / '+items.length}
-score2();
-
-// 3) Transcripción y 4) Vocabulario
-const R=$('read');D.lines.forEach(l=>{if(l.part){R.insertAdjacentHTML('beforeend','<div class="part">Parte '+l.part+' · '+esc(D.parts[l.part])+'</div>')}
- R.insertAdjacentHTML('beforeend','<div class="line"><div class="who">'+esc(l.who)+'</div><div class="sol">'+esc(l.ru)+'</div><div class="tr">Se lee: '+esc(l.tr)+'</div><div class="es">'+esc(l.es)+'</div></div>')});
-R.insertAdjacentHTML('beforeend','<p class="tip">Guía de lectura: la sílaba fuerte lleva tilde; «zh» suena como una sh con vibración y la «j» como la jota española.</p>');
-$('vocab').innerHTML='<table>'+D.vocab.map(v=>'<tr><td>'+esc(v[0])+'</td><td class="trc">'+esc(v[1])+'</td><td>'+esc(v[2])+'</td></tr>').join('')+'</table>';
-const modes=['elige','ordena','letras','read','vocab'];
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
- modes.forEach(m=>$(m).classList.toggle('hide',m!==b.dataset.m))});
 </script>
 </body>
 </html>
