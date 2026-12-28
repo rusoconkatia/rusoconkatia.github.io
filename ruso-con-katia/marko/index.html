@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marco en Moscú · Serie para aprender ruso desde cero</title>
+<meta name="description" content="Марко в Москве: una serie en ruso para principiantes. Mira cada episodio y practica con audio, ejercicios y vocabulario.">
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FBF6EE;--ink:#21212D;--muted:#6F6860;--blue:#1C3F94;--red:#C8102E;--gold:#D6A028;--line:#E8DFD2}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Fira Sans",system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
+.stripe{height:6px;background:linear-gradient(#fff 0 33%,var(--blue) 33% 66%,var(--red) 66%)}
+main{max-width:980px;margin:0 auto;padding:20px 16px 80px}
+a{color:var(--blue)}
+h1{font-size:34px;margin:10px 0 4px;line-height:1.15}
+h2{font-size:22px;margin:30px 0 8px}
+.sub{color:var(--muted);font-size:18px;margin:0 0 18px;max-width:700px}
+.steps{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px;padding:0;list-style:none}
+.steps li{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;flex:1;min-width:200px}
+.steps b{color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.ep{background:#fff;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.ep img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.ep .in{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.num{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--red)}
+.ru{font-size:22px;font-weight:700;line-height:1.2}
+.es{color:var(--muted)}
+.learn{font-size:15px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.btn{border-radius:999px;padding:9px 16px;font:600 15px "Fira Sans",sans-serif;text-decoration:none;border:1.5px solid var(--line);color:var(--ink);background:#fff}
+.btn.go{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.off{color:var(--muted);background:var(--cream)}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<main>
+<a href="../">← Ruso con Katia</a>
+<h1>Марко в Москве · Marco en Moscú</h1>
+<p class="sub">Una serie para aprender ruso desde cero. Marco, un ingeniero peruano, llega a Moscú sin saber una palabra; en cada episodio aprende algo nuevo y tú con él.</p>
+<ul class="steps">
+  <li><b>1. Mira</b> el episodio: la historia en ruso, con subtítulos en ruso y español.</li>
+  <li><b>2. Repite</b> con Katia, que explica lo nuevo al final de cada video.</li>
+  <li><b>3. Practica</b> en la página del episodio: cinco pasos, del más fácil al más difícil.</li>
+</ul>
+<h2>Episodios</h2>
+<div class="grid" id="eps"></div>
+</main>
+<script>
+// Un episodio por línea, en orden. yt: ID del video (vacío = aún no publicado). pagina: carpeta de práctica (vacío = aún no publicada).
+const EPS=[
+ {n:1,ru:"Привет, Москва!",es:"¡Hola, Moscú!",img:"img/ep01.jpg",aprendes:"Tus primeras 9 letras rusas y 10 palabras que ya puedes leer.",yt:"uDXF8M3T85g",pagina:"ep01/"},
+ {n:2,ru:"Это Арбат!",es:"¡Esto es el Arbat!",img:"img/ep02.jpg",aprendes:"10 letras nuevas y cómo decir «¡No me digas!» y «¡Mucho gusto!».",yt:"aLXpybn65VI",pagina:"ep02/"},
+ {n:3,ru:"Борщ и чай",es:"Borsch y té",img:"img/ep03.jpg",aprendes:"Las últimas letras del alfabeto y la palabra para pedir en un café.",yt:"",pagina:""}
+];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.getElementById('eps').innerHTML=EPS.map(e=>'<article class="ep"><img src="'+e.img+'" alt="Portada del episodio '+e.n+'" loading="lazy"><div class="in"><div class="num">Episodio '+e.n+'</div><div class="ru">'+esc(e.ru)+'</div><div class="es">'+esc(e.es)+'</div><div class="learn">'+esc(e.aprendes)+'</div><div class="btns">'+
+ (e.yt?'<a class="btn go" href="https://www.youtube.com/watch?v='+e.yt+'" target="_blank" rel="noopener">▶ Ver el video</a>':'<span class="btn off">Video: muy pronto</span>')+
+ (e.pagina?'<a class="btn" href="'+e.pagina+'">Practicar</a>':'')+'</div></div></article>').join('');
+</script>
+</body>
+</html>

@@ -121,6 +121,7 @@ footer .in{max-width:1120px;margin:0 auto;padding:22px 20px;display:flex;gap:16p
   <nav>
     <a class="btn ghost" href="#inicio">Inicio</a>
     <a class="btn ghost" href="#curso">Curso</a>
+    <a class="btn ghost" href="marko/">Serie: Marco en Moscú</a>
     <a class="btn ghost" id="nav-extras" href="#extras" style="display:none">Vocabulario y Podcast</a>
     <a class="btn red" id="sub-top" target="_blank" rel="noopener">▶ Suscríbete</a>
     <select class="langsel" aria-label="Idioma" onchange="location.href=this.value"><option value="./" selected>Español</option><option value="en/">English</option><option value="it/">Italiano</option><option value="pt/">Português</option><option value="fr/">Français</option><option value="de/">Deutsch</option></select>
@@ -205,7 +206,11 @@ function home(){
     <div class="stat"><b>${total}</b><span>${L.sQuestions}</span></div><div class="stat"><b>${done}</b><span>${L.sDone}</span></div></div>
   ${adSlot()}
   <h2>${L.startHere}</h2><div class="grid">${[0,1,2].map(card).join("")}</div>
-  <div class="pager"><span></span><a class="btn blue" href="#curso">${L.seeAll}</a></div>`;
+  <div class="pager"><span></span><a class="btn blue" href="#curso">${L.seeAll}</a></div>
+  <h2>Serie «Marco en Moscú»</h2>
+  <a href="marko/" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:#fff;border:1.5px solid var(--line,#E8DFD2);border-radius:16px;padding:14px;text-decoration:none;color:inherit">
+    <img src="marko/img/ep02.jpg" alt="Serie Marco en Moscú" style="width:260px;max-width:100%;border-radius:10px">
+    <span style="flex:1;min-width:220px"><b style="font-size:20px">Aprende ruso con una historia</b><br>Marco llega a Moscú sin saber una palabra. Mira cada episodio y practica después con audio y ejercicios.<br><span class="btn blue" style="display:inline-block;margin-top:10px">Ver los episodios</span></span></a>`;
 }
 
 function course(){
