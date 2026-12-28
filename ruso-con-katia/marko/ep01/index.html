@@ -77,10 +77,10 @@ select{flex:1;min-width:200px;max-width:100%;font:500 18px "Fira Sans",sans-seri
 
 <div class="tabs">
   <button class="on" data-m="read">1 · Transcripción y traducción</button>
-  <button data-m="prac">2 · Práctica</button>
-  <button data-m="more">3 · Más ejemplos y ejercicios</button>
+  <button data-m="let">2 · Letras</button>
+  <button data-m="prac">3 · Práctica</button>
   <button data-m="ord">4 · Ordena la frase</button>
-  <button data-m="let">5 · Letras</button>
+  <button data-m="more">5 · Más ejemplos y ejercicios</button>
 </div>
 
 <div id="read">
@@ -136,6 +136,8 @@ function play(a,rate){if(now){now.pause()}now=a;a.playbackRate=rate;a.preservesP
 function mix(arr,seed){const a=arr.slice();let s=seed*9301+49297;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
 // Tarjeta de una frase. Con «hueco» la palabra del vocabulario se elige en un menú; sin él se muestra completa.
+// de menos a más: los ejercicios van de la frase más corta a la más larga (la transcripción sigue el orden del video)
+const nw=l=>l.ru.split(' ').length,easy=arr=>arr.map((l,i)=>[l,i]).sort((a,b)=>nw(a[0])-nw(b[0]));
 const split=w=>{const m=w.match(/^(.*?)([.,!?…]*)$/);return [m[1],m[2]]};
 const low=s=>s.toLowerCase();
 const pool=[];D.lines.concat(D.more).forEach(l=>{const ru=l.ru.split(' '),tr=l.tr.split(' ');(l.blank||[]).forEach(k=>{const w=low(split(ru[k])[0]),r=low(split(tr[k])[0]);if(!pool.some(p=>p[0]===w))pool.push([w,r])})});
@@ -172,11 +174,11 @@ allBtn.onclick=()=>{if(chain){stopAll();if(now)now.pause();return}chain=1;allBtn
   const next=()=>{if(!chain||i>=rcards.length){stopAll();return}const d=rcards[i++];d.scrollIntoView({behavior:'smooth',block:'center'});
     d.audio.onended=()=>{d.audio.onended=null;if(chain)setTimeout(next,700)};play(d.audio,0.6)};next()};
 
-// 2) Práctica: la misma frase con la palabra del vocabulario para elegir
-D.lines.forEach((l,i)=>{if((l.blank||[]).length)$('lines').appendChild(card(l,i,true,G2))});
+// 3) Práctica: la misma frase con la palabra del vocabulario para elegir
+easy(D.lines).forEach(([l,i])=>{if((l.blank||[]).length)$('lines').appendChild(card(l,i,true,G2))});
 
-// 3) Más ejemplos: frases nuevas con las mismas palabras, y situaciones para elegir qué palabra usar
-D.more.forEach((l,i)=>$('mlines').appendChild(card(l,i+100,true,G3)));
+// 5) Más ejemplos: frases nuevas con las mismas palabras, y situaciones para elegir qué palabra usar
+easy(D.more).forEach(([l,i])=>$('mlines').appendChild(card(l,i+100,true,G3)));
 D.sit.forEach((q,i)=>{const v=D.vocab[q[1]],d=document.createElement('div');d.className='line';
   const opts=mix([v].concat(mix(D.vocab.filter((x,j)=>j!==q[1]&&!(q[2]||[]).includes(j)),i*11+3).slice(0,3)),i*13+5);
   d.innerHTML='<div class="lbl">Situación</div><div class="es" style="font-size:19px;color:var(--ink)">'+esc(q[0])+'</div>'+
@@ -189,7 +191,7 @@ score(G2);score(G3);
 // 4) Ordena la frase: palabras desordenadas que se tocan para colocarlas (solo frases de dos palabras o más)
 const clean=w=>w.replace(/[.,!?¡¿…«»—]/g,''),key=w=>clean(w).toLowerCase().replace(/\u0301/g,'');
 const G4={items:[],el:$('score4')},G5={items:[],el:$('score5')};
-D.lines.forEach((l,i)=>{const ru=l.ru.split(' '),tr=l.tr.split(' ');if(ru.length<2)return;const target=ru.map(key);
+easy(D.lines).forEach(([l,i])=>{const ru=l.ru.split(' '),tr=l.tr.split(' ');if(ru.length<2)return;const target=ru.map(key);
   const extra=[];D.lines.forEach((x,j)=>{if(j!==i){const a=x.ru.split(' '),b=x.tr.split(' ');a.forEach((w,k)=>{if(!target.includes(key(w))&&!extra.some(e=>key(e[0])===key(w)))extra.push([w,b[k]])})}});
   const tiles=mix(ru.map((w,k)=>[w,tr[k]]).concat(mix(extra,i+11).slice(0,2)),i+5);
   const d=document.createElement('div');d.className='line';
@@ -206,7 +208,7 @@ D.lines.forEach((l,i)=>{const ru=l.ru.split(' '),tr=l.tr.split(' ');if(ru.length
   d.querySelector('.mini').onclick=()=>{[...slot.children].forEach(t=>bank.appendChild(t));check()};
   $('builds').appendChild(d)});
 
-// 5) Letras del episodio y carteles
+// 2) Letras del episodio y carteles (los carteles, del más corto al más largo)
 function quiz(box,cls,big,opts,right,note){const d=document.createElement('div');d.className='line '+cls;
   const m='<select aria-label="Elige"><option value="">…</option>'+opts.map(o=>'<option value="'+esc(o)+'">'+esc(o)+'</option>').join('')+'</select>';
   d.innerHTML=(cls==='sign'?'<div class="row"><div class="big">'+esc(big)+'</div>'+m+'</div>':'<div class="big">'+esc(big)+'</div>'+m)+'<div class="msg"></div>';
@@ -215,7 +217,7 @@ function quiz(box,cls,big,opts,right,note){const d=document.createElement('div')
     d.querySelector('.msg').textContent=it.ok?('¡Correcto! '+note):'Casi. Prueba otra vez.';score(G5)};box.appendChild(d)}
 $('lettip').textContent=D.lettip;
 D.letters.forEach(x=>quiz($('lets'),'let',x[0],D.sounds,x[1],x[2]));
-D.signs.forEach((w,i)=>quiz($('signs'),'sign',w[0],mix(D.signs.map(x=>x[1]),i+3),w[1],''));
+const len=w=>w.replace(/\u0301/g,'').length;D.signs.slice().sort((a,b)=>len(a[0])-len(b[0])).forEach((w,i)=>quiz($('signs'),'sign',w[0],mix(D.signs.map(x=>x[1]),i+3),w[1],''));
 score(G4);score(G5);
 
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{stopAll();if(now)now.pause();document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
