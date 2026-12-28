@@ -47,6 +47,13 @@ td{padding:10px 12px;border-bottom:1px solid var(--line);font-size:17px}
 td:first-child{font-weight:600}
 td.trc{color:var(--blue);font-size:15px}
 .tip{font-size:15px;color:var(--muted);margin:4px 0 10px}
+.slot{flex:1;min-width:210px;min-height:58px;border:1.5px dashed #cfc6b8;border-radius:10px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#fff}
+.slot:empty::before{content:"Toca las palabras en orden…";color:#a39a8e;font-size:15px;padding:0 6px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tile{border:1.5px solid var(--line);border-bottom-width:3px;border-radius:12px;background:var(--cream);padding:5px 12px;cursor:pointer;font:600 19px "Fira Sans",sans-serif;color:var(--ink);text-align:center;line-height:1.15}
+.tile small{display:block;font:500 12px "Fira Sans",sans-serif;color:var(--blue)}
+.slot .tile{background:var(--soft-blue);border-color:#c5d2ef}
+.mini{border:0;background:none;color:var(--muted);font:500 14px "Fira Sans",sans-serif;cursor:pointer;text-decoration:underline;padding:4px}
 </style>
 </head>
 <body>
@@ -58,6 +65,7 @@ td.trc{color:var(--blue);font-size:15px}
 <div class="video" id="video">El video se publica pronto en YouTube.</div>
 <div class="tabs">
   <button class="on" data-m="elige">👂 Escucha y elige</button>
+  <button data-m="ordena">🧩 Ordena la frase</button>
   <button data-m="letras">🔤 Letras</button>
   <button data-m="read">📖 Transcripción</button>
   <button data-m="vocab">📚 Vocabulario</button>
@@ -67,6 +75,11 @@ td.trc{color:var(--blue);font-size:15px}
   <div class="score" id="score"></div>
   <div id="lines"></div>
   <button class="btn" id="reset">Empezar de nuevo</button>
+</div>
+<div id="ordena" class="hide">
+  <p class="tip">Pulsa ▶ y arma la frase tocando las palabras en orden. Si te equivocas, toca una palabra ya colocada para devolverla. Debajo de cada palabra va cómo se lee; sobran dos palabras en cada frase.</p>
+  <div class="score" id="score3"></div>
+  <div id="builds"></div>
 </div>
 <div id="letras" class="hide">
   <h2>¿Cómo suena cada letra?</h2>
@@ -128,6 +141,32 @@ function score(){$('score').textContent='Correctas: '+D.lines.filter(l=>l.ok).le
 $('reset').onclick=()=>{D.lines.forEach(l=>{l.ok=false;l.el.className='line';l.el.querySelector('select').value='';l.el.querySelector('.msg').textContent='';l.el.querySelector('.after').classList.add('hide')});score();window.scrollTo({top:$('elige').offsetTop-20,behavior:'smooth'})};
 score();
 
+// 1b) Ordena la frase: palabras desordenadas que se tocan para colocarlas
+const clean=w=>w.replace(/[.,!?¡¿…«»]/g,'');
+const key=w=>clean(w).toLowerCase().replace(/\u0301/g,'');
+const B=$('builds');
+D.lines.forEach((l,i)=>{
+  if(l.part){B.insertAdjacentHTML('beforeend','<div class="part">Parte '+l.part+' · '+esc(D.parts[l.part])+'</div>')}
+  const ru=l.ru.split(' '),tr=l.tr.split(' ');const target=ru.map(key);
+  const pool=[];D.lines.forEach((x,j)=>{if(j!==i){const a=x.ru.split(' '),b=x.tr.split(' ');a.forEach((w,k)=>{if(!target.includes(key(w))&&!pool.some(p=>key(p[0])===key(w)))pool.push([w,b[k]])})}});
+  const tiles=mix(ru.map((w,k)=>[w,tr[k]]).concat(mix(pool,i+11).slice(0,2)),i+5);
+  const d=document.createElement('div');d.className='line';d.innerHTML=
+   '<div class="who">'+esc(l.who)+'</div><div class="top"><button class="play" title="Escuchar" aria-label="Escuchar">▶</button><div class="slot"></div></div>'+
+   '<div class="bank"></div><div class="msg"></div><div class="after hide"><div class="sol">'+esc(l.ru)+'</div><div class="es">'+esc(l.es)+'</div></div><button class="mini">Borrar</button>';
+  const a=new Audio(l.a);d.querySelector('.play').onclick=()=>{a.currentTime=0;a.play()};
+  const slot=d.querySelector('.slot'),bank=d.querySelector('.bank'),msg=d.querySelector('.msg');const st={ok:false};l.b=st;
+  function check(){const got=[...slot.children].map(t=>t.dataset.k);
+    if(got.length<target.length){d.classList.remove('ok','bad');msg.textContent='';st.ok=false;d.querySelector('.after').classList.add('hide');score3();return}
+    const ok=got.length===target.length&&got.every((g,k)=>g===target[k]);st.ok=ok;d.classList.toggle('ok',ok);d.classList.toggle('bad',!ok);
+    msg.textContent=ok?'¡Correcto!':'Casi. Toca una palabra colocada para quitarla y prueba otro orden.';d.querySelector('.after').classList.toggle('hide',!ok);score3()}
+  tiles.forEach(t=>{const b=document.createElement('button');b.className='tile';b.dataset.k=key(t[0]);b.innerHTML=esc(clean(t[0]))+'<small>'+esc(clean(t[1]))+'</small>';
+    b.onclick=()=>{(b.parentElement===bank?slot:bank).appendChild(b);check()};bank.appendChild(b)});
+  d.querySelector('.mini').onclick=()=>{[...slot.children].forEach(t=>bank.appendChild(t));check()};
+  B.appendChild(d);
+});
+function score3(){$('score3').textContent='Correctas: '+D.lines.filter(l=>l.b&&l.b.ok).length+' / '+D.lines.length}
+score3();
+
 // 2) Letras y carteles
 const items=[];
 function quiz(box,cls,big,opts,placeholder,right,note){
@@ -149,7 +188,7 @@ const R=$('read');D.lines.forEach(l=>{if(l.part){R.insertAdjacentHTML('beforeend
  R.insertAdjacentHTML('beforeend','<div class="line"><div class="who">'+esc(l.who)+'</div><div class="sol">'+esc(l.ru)+'</div><div class="tr">Se lee: '+esc(l.tr)+'</div><div class="es">'+esc(l.es)+'</div></div>')});
 R.insertAdjacentHTML('beforeend','<p class="tip">Guía de lectura: la sílaba fuerte lleva tilde; «zh» suena como una sh con vibración y la «j» como la jota española.</p>');
 $('vocab').innerHTML='<table>'+D.vocab.map(v=>'<tr><td>'+esc(v[0])+'</td><td class="trc">'+esc(v[1])+'</td><td>'+esc(v[2])+'</td></tr>').join('')+'</table>';
-const modes=['elige','letras','read','vocab'];
+const modes=['elige','ordena','letras','read','vocab'];
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
  modes.forEach(m=>$(m).classList.toggle('hide',m!==b.dataset.m))});
 </script>
