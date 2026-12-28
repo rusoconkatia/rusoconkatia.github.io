@@ -20,6 +20,9 @@ h2{font-size:22px;margin:34px 0 4px}
 .video{aspect-ratio:16/9;background:#1b1f33;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#cfd6ea}
 .video iframe{width:100%;height:100%;border:0}
 .tip{font-size:16px;color:var(--muted);margin:4px 0 12px}
+.tabs{display:flex;gap:8px;margin:18px 0 14px;flex-wrap:wrap}
+.tabs button{border:1.5px solid var(--line);border-radius:999px;padding:10px 18px;font:600 16px "Fira Sans",sans-serif;cursor:pointer;background:#fff;color:var(--ink)}
+.tabs button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 .line{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
 .line.ok{border-color:var(--green);background:var(--soft-green)}
 .line.bad{border-color:var(--red);background:var(--soft-red)}
@@ -56,14 +59,25 @@ select{flex:1;min-width:200px;max-width:100%;font:500 18px "Fira Sans",sans-seri
 <p class="sub" id="s"></p>
 <div class="video" id="video">El video se publica pronto en YouTube.</div>
 
-<h2>1. Escucha y completa</h2>
-<p class="tip">Pulsa «Despacio» y sigue con la vista lo que se oye: cada palabra se marca en amarillo mientras suena. Después elige en el menú de los tres puntos (…) la palabra que falta.</p>
+<div class="tabs">
+  <button class="on" data-m="read">1 · Transcripción y traducción</button>
+  <button data-m="prac">2 · Práctica</button>
+</div>
+
+<div id="read">
+<p class="tip">Pulsa «Despacio» y sigue con la vista lo que se oye: cada palabra se marca en amarillo mientras suena. Debajo de cada frase está la traducción.</p>
+<button class="btn" id="all">▶ Escuchar todo despacio</button>
+<div id="rlines"></div>
+</div>
+
+<div id="prac" class="hide">
+<p class="tip">Escucha la frase y elige en el menú de los tres puntos (…) la palabra que falta. Mientras suena, cada palabra se marca en amarillo.</p>
 <div class="score" id="score"></div>
 <div id="lines"></div>
-
-<h2>2. Vocabulario</h2>
+<h2>Vocabulario</h2>
 <p class="tip">Pulsa ▶ para oír cada palabra.</p>
 <div id="words"></div>
+</div>
 </main>
 <script>
 const D={"title": "Ма́рко в Москве́ · Се́рия 1 · Приве́т, Москва́!", "sub": "Episodio 1 · ¡Hola, Moscú! — Alfabeto: letras amigas y falsas amigas", "yt": "uDXF8M3T85g",
@@ -89,20 +103,21 @@ let now=null;
 function play(a,rate){if(now){now.pause()}now=a;a.playbackRate=rate;a.preservesPitch=true;a.currentTime=0;a.play()}
 function mix(arr,seed){const a=arr.slice();let s=seed*9301+49297;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
-// 1) Frases: al sonar, cada palabra se marca en la transcripción; luego se elige la palabra que falta
+// Tarjeta de una frase. Con «hueco» la palabra del vocabulario se elige en un menú; sin él se muestra completa.
 const split=w=>{const m=w.match(/^(.*?)([.,!?…]*)$/);return [m[1],m[2]]};
 const pool=[];D.lines.forEach(l=>{const ru=l.ru.split(' '),tr=l.tr.split(' ');(l.blank||[]).forEach(k=>{const w=split(ru[k])[0],r=split(tr[k])[0];if(!pool.some(p=>p[0].toLowerCase()===w.toLowerCase()))pool.push([w,r])})});
 const blanks=[];
-D.lines.forEach((l,i)=>{const d=document.createElement('div');d.className='line';const ru=l.ru.split(' '),tr=l.tr.split(' ');
-  const html=ru.map((w,k)=>{if(!(l.blank||[]).includes(k))return '<span class="w" data-k="'+k+'">'+esc(w)+'</span>';const [core,punct]=split(w);
+function card(l,i,hueco){const d=document.createElement('div');d.className='line';const ru=l.ru.split(' '),tr=l.tr.split(' ');const bl=hueco?(l.blank||[]):[];
+  const html=ru.map((w,k)=>{if(!bl.includes(k))return '<span class="w" data-k="'+k+'">'+esc(w)+'</span>';const [core,punct]=split(w);
     const others=mix(pool.filter(p=>p[0].toLowerCase()!==core.toLowerCase()),i*7+k+1).slice(0,3);
     const opts=mix([[core,split(tr[k])[0]]].concat(others),i*5+k+2);
     return '<span class="w" data-k="'+k+'"><select data-ok="'+esc(core)+'" aria-label="Elige la palabra"><option value="">…</option>'+opts.map(o=>'<option value="'+esc(o[0])+'">'+esc(o[0])+' ('+esc(o[1])+')</option>').join('')+'</select>'+esc(punct)+'</span>'}).join(' ');
   const trh=tr.map((w,k)=>'<span class="w" data-k="'+k+'">'+esc(w)+'</span>').join(' ');
   d.innerHTML='<div class="btns" style="margin:0 0 6px"><button class="btn slow">🐢 Despacio</button><button class="btn">▶ Normal</button></div>'+
+   '<div class="lbl">'+(bl.length?'Elige la palabra que falta':'En ruso')+'</div><div class="ru">'+html+'</div>'+
    '<div class="lbl">Así suena</div><div class="tr" style="font-size:19px">'+trh+'</div>'+
-   '<div class="lbl">'+((l.blank||[]).length?'Elige la palabra que falta':'En ruso')+'</div><div class="ru">'+html+'</div><div class="es">'+esc(l.es)+'</div><div class="msg"></div>';
-  const a=new Audio(l.a);const b=d.querySelectorAll('button');b[0].onclick=()=>play(a,0.6);b[1].onclick=()=>play(a,1);
+   '<div class="lbl">Traducción</div><div class="es" style="font-size:18px;color:var(--ink)">'+esc(l.es)+'</div><div class="msg"></div>';
+  const a=new Audio(l.a);d.audio=a;const b=d.querySelectorAll('button');b[0].onclick=()=>{stopAll();play(a,0.6)};b[1].onclick=()=>{stopAll();play(a,1)};
   const ws=[...d.querySelectorAll('.w')];let raf=0;
   const mark=()=>{const t=a.currentTime;let k=-1;l.t.forEach((x,j)=>{if(t>=x)k=j});ws.forEach(w=>w.classList.toggle('now',+w.dataset.k===k));if(!a.paused&&!a.ended)raf=requestAnimationFrame(mark)};
   const clear=()=>{cancelAnimationFrame(raf);ws.forEach(w=>w.classList.remove('now'));d.classList.remove('playing')};
@@ -111,11 +126,24 @@ D.lines.forEach((l,i)=>{const d=document.createElement('div');d.className='line'
     sel.onchange=()=>{if(!sel.value){return}it.ok=sel.value===sel.dataset.ok;sel.classList.toggle('ok',it.ok);sel.classList.toggle('bad',!it.ok);
       const all=sels.every(x=>x.value===x.dataset.ok);d.classList.toggle('ok',all);d.classList.toggle('bad',!it.ok);
       d.querySelector('.msg').textContent=all?'¡Correcto!':(it.ok?'':'No es esa. Escucha otra vez y mira qué palabra se marca.');score()}});
-  $('lines').appendChild(d)});
+  return d}
+
+// 1) Transcripción y traducción, en el orden en que aparecen en el video
+const rcards=D.lines.map((l,i)=>{const d=card(l,i,false);$('rlines').appendChild(d);return d});
+let chain=0;const allBtn=$('all');
+function stopAll(){chain=0;allBtn.textContent='▶ Escuchar todo despacio'}
+allBtn.onclick=()=>{if(chain){stopAll();if(now)now.pause();return}chain=1;allBtn.textContent='■ Detener';let i=0;
+  const next=()=>{if(!chain||i>=rcards.length){stopAll();return}const d=rcards[i++];d.scrollIntoView({behavior:'smooth',block:'center'});
+    d.audio.onended=()=>{d.audio.onended=null;if(chain)setTimeout(next,700)};play(d.audio,0.6)};next()};
+
+// 2) Práctica: la misma frase con la palabra del vocabulario para elegir
+D.lines.forEach((l,i)=>{if((l.blank||[]).length)$('lines').appendChild(card(l,i,true))});
 function score(){$('score').textContent='Correctas: '+blanks.filter(x=>x.ok).length+' / '+blanks.length}
 score();
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{stopAll();if(now)now.pause();document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  ['read','prac'].forEach(m=>$(m).classList.toggle('hide',m!==b.dataset.m))});
 
-// 2) Vocabulario: lista para escuchar
+// Vocabulario: lista para escuchar
 D.vocab.forEach(v=>{const d=document.createElement('div');d.className='line';
   d.innerHTML='<div class="row"><button class="play" aria-label="Escuchar">▶</button><div class="word"><div class="ru">'+esc(v[0])+'</div><div class="tr">'+esc(v[1])+'</div></div><div class="mean">'+esc(v[2])+'</div></div>';
   const a=new Audio(v[3]);d.querySelector('.play').onclick=()=>play(a,1);$('words').appendChild(d)});
