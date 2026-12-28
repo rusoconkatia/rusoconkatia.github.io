@@ -64,6 +64,7 @@ select{flex:1;min-width:200px;max-width:100%;font:500 18px "Fira Sans",sans-seri
 <div class="tabs">
   <button class="on" data-m="read">1 · Transcripción y traducción</button>
   <button data-m="prac">2 · Práctica</button>
+  <button data-m="more">3 · Más ejemplos y ejercicios</button>
 </div>
 
 <div id="read">
@@ -80,10 +81,22 @@ select{flex:1;min-width:200px;max-width:100%;font:500 18px "Fira Sans",sans-seri
 <p class="tip">Pulsa ▶ para oír cada palabra.</p>
 <div id="words"></div>
 </div>
+
+<div id="more" class="hide">
+<div class="score" id="score3"></div>
+<h2 style="margin-top:8px">A · Frases nuevas</h2>
+<p class="tip">Estas frases no salen en el video, pero usan las mismas palabras. Escucha y elige la palabra que falta.</p>
+<div id="mlines"></div>
+<h2>B · ¿Qué dices?</h2>
+<p class="tip">Lee la situación y elige la palabra rusa que usarías. Aquí el menú ya no trae dibujos: el dibujo aparece cuando aciertas.</p>
+<div id="sits"></div>
+</div>
 </main>
 <script>
 const D={"title": "Ма́рко в Москве́ · Се́рия 1 · Приве́т, Москва́!", "sub": "Episodio 1 · ¡Hola, Moscú! — Alfabeto: letras amigas y falsas amigas", "yt": "uDXF8M3T85g",
 "lines": [{"who": "Объявле́ние · Anuncio", "ru": "Уважа́емые пассажи́ры, добро́ пожа́ловать в Москву́!", "tr": "uvazháyemie pasazhíry, dabró pazhálavat v Maskvú", "es": "Estimados pasajeros, ¡bienvenidos a Moscú!", "a": "audio/s01.mp3", "t": [0.08, 0.69, 1.29, 2.25, 2.93, 3.0]}, {"who": "Ма́рко · Marco", "ru": "Метро́!", "tr": "metró", "es": "¡Metro!", "a": "audio/s02.mp3", "t": [0.08], "blank": [0]}, {"who": "Ма́рко · Marco", "ru": "Ка́сса!", "tr": "kása", "es": "¡Caja! (boletería)", "a": "audio/s03.mp3", "t": [0.08], "blank": [0]}, {"who": "Ма́рко · Marco", "ru": "Рестора́н!", "tr": "restarán", "es": "¡Restaurante!", "a": "audio/s04.mp3", "t": [0.08], "blank": [0]}, {"who": "Ди́ма · Dima", "ru": "Приве́т!", "tr": "privyét!", "es": "¡Hola!", "a": "audio/s05.mp3", "t": [0.08], "blank": [0]}, {"who": "Ди́ма · Dima", "ru": "Ты Ма́рко?", "tr": "ty Márka?", "es": "¿Tú eres Marco?", "a": "audio/s06.mp3", "t": [0.08, 0.23]}, {"who": "Ма́рко · Marco", "ru": "Да!", "tr": "da!", "es": "¡Sí!", "a": "audio/s07.mp3", "t": [0.08]}, {"who": "Ма́рко · Marco", "ru": "Я Ма́рко.", "tr": "ya Márka", "es": "Soy Marco.", "a": "audio/s08.mp3", "t": [0.08, 0.19]}, {"who": "Ди́ма · Dima", "ru": "Я Ди́ма, брат Ка́ти.", "tr": "ya Dima, brat Káti", "es": "Soy Dima, el hermano de Katia.", "a": "audio/s09.mp3", "t": [0.08, 0.16, 0.48, 0.8], "blank": [2]}, {"who": "Ди́ма · Dima", "ru": "Такси́ там!", "tr": "taksí tam", "es": "¡El taxi está allá!", "a": "audio/s10.mp3", "t": [0.08, 0.49], "blank": [0, 1]}, {"who": "Ди́ма · Dima", "ru": "Ну что, пое́хали!", "tr": "nu shto, payéjali", "es": "¡Bueno, vámonos!", "a": "audio/s11.mp3", "t": [0.08, 0.24, 0.49], "blank": [2]}, {"who": "Ма́рко · Marco", "ru": "Пое́хали!", "tr": "payéjali", "es": "¡Vámonos! (como dijo Gagarin)", "a": "audio/s12.mp3", "t": [0.08], "blank": [0]}, {"who": "Ди́ма · Dima", "ru": "Алло́?", "tr": "aló?", "es": "¿Aló?", "a": "audio/s13.mp3", "t": [0.08], "blank": [0]}, {"who": "Ди́ма · Dima", "ru": "Ка́тя?", "tr": "Kátia?", "es": "¿Katia?", "a": "audio/s14.mp3", "t": [0.08]}, {"who": "Ди́ма · Dima", "ru": "Да, он здесь.", "tr": "da, on zdyes", "es": "Sí, está aquí.", "a": "audio/s15.mp3", "t": [0.08, 0.24, 0.4]}, {"who": "Ди́ма · Dima", "ru": "Что?", "tr": "shto?", "es": "¿Qué?", "a": "audio/s16.mp3", "t": [0.08]}, {"who": "Ди́ма · Dima", "ru": "Пробле́ма на стро́йке?", "tr": "prabléma na stróike?", "es": "¿Un problema en la obra?", "a": "audio/s17.mp3", "t": [0.08, 0.61, 0.74], "blank": [2]}],
+"more": [{"ru": "Приве́т, Ка́тя!", "tr": "privyét, Kátia!", "es": "¡Hola, Katia!", "a": "audio/m01.mp3", "t": [0.08, 1.05], "blank": [0]}, {"ru": "Метро́ там.", "tr": "metró tam", "es": "El metro está allá.", "a": "audio/m02.mp3", "t": [0.08, 0.76], "blank": [0]}, {"ru": "Ка́сса здесь.", "tr": "kása zdyes", "es": "La caja (boletería) está aquí.", "a": "audio/m03.mp3", "t": [0.08, 0.62], "blank": [0]}, {"ru": "Рестора́н там?", "tr": "restarán tam?", "es": "¿El restaurante está allá?", "a": "audio/m04.mp3", "t": [0.08, 0.94], "blank": [1]}, {"ru": "Такси́ здесь!", "tr": "taksí zdyes!", "es": "¡El taxi está aquí!", "a": "audio/m05.mp3", "t": [0.08, 0.58], "blank": [0]}, {"ru": "Ди́ма — брат Ка́ти.", "tr": "Dima — brat Káti", "es": "Dima es el hermano de Katia.", "a": "audio/m06.mp3", "t": [0.08, 0.65, 1.15, 1.61], "blank": [2]}, {"ru": "Алло́, Ди́ма?", "tr": "aló, Dima?", "es": "¿Aló, Dima?", "a": "audio/m07.mp3", "t": [0.08, 1.14], "blank": [0]}, {"ru": "Ка́тя на стро́йке.", "tr": "Kátia na stróike", "es": "Katia está en la obra.", "a": "audio/m08.mp3", "t": [0.08, 0.46, 0.65], "blank": [2]}, {"ru": "Пое́хали в рестора́н!", "tr": "payéjali v restarán!", "es": "¡Vámonos al restaurante!", "a": "audio/m09.mp3", "t": [0.08, 0.76, 0.86], "blank": [2]}, {"ru": "Пое́хали на метро́!", "tr": "payéjali na metró!", "es": "¡Vámonos en metro!", "a": "audio/m10.mp3", "t": [0.08, 0.69, 0.87], "blank": [0]}],
+"sit": [["Quieres cruzar Moscú rápido, por debajo de la tierra. Buscas el letrero…", 0], ["Necesitas comprar tu boleto. Buscas el letrero…", 1], ["Tienes hambre y quieres sentarte a comer. Buscas el letrero…", 2], ["Llevas maletas y quieres un auto con chofer. Pides un…", 3], ["Te encuentras con un amigo y lo saludas:", 4], ["Presentas a Dima: «Él es el … de Katia».", 5], ["Te preguntan dónde está el taxi y señalas a lo lejos: «Está…»", 6], ["Ya están todos en el auto y quieres arrancar. Dices:", 7], ["Suena tu teléfono y contestas:", 8], ["El lugar donde se levanta un edificio nuevo es una…", 9]],
 "img": {"метро": "🚇", "касса": "🎫", "ресторан": "🍽️", "привет": "👋", "брат": "👬", "такси": "🚕", "там": "👉", "поехали": "🚗💨", "алло": "📞", "стройке": "🏗️", "стройка": "🏗️", "ну что, поехали!": "🚗💨"},
 "vocab": [["метро́", "metró", "metro", "audio/v01.mp3"], ["ка́сса", "kása", "caja, boletería", "audio/v02.mp3"], ["рестора́н", "restarán", "restaurante", "audio/v03.mp3"], ["такси́", "taksí", "taxi", "audio/v04.mp3"], ["приве́т", "privyét", "hola", "audio/v05.mp3"], ["брат", "brat", "hermano", "audio/v06.mp3"], ["там", "tam", "allá", "audio/v07.mp3"], ["Ну что, пое́хали!", "nu shto, payéjali", "¡Bueno, vámonos!", "audio/v08.mp3"], ["алло́", "aló", "aló (al teléfono)", "audio/v09.mp3"], ["стро́йка", "stróika", "obra de construcción", "audio/v10.mp3"]]};
 const $=id=>document.getElementById(id);
@@ -97,13 +110,17 @@ function mix(arr,seed){const a=arr.slice();let s=seed*9301+49297;for(let i=a.len
 
 // Tarjeta de una frase. Con «hueco» la palabra del vocabulario se elige en un menú; sin él se muestra completa.
 const split=w=>{const m=w.match(/^(.*?)([.,!?…]*)$/);return [m[1],m[2]]};
-const pool=[];D.lines.forEach(l=>{const ru=l.ru.split(' '),tr=l.tr.split(' ');(l.blank||[]).forEach(k=>{const w=split(ru[k])[0],r=split(tr[k])[0];if(!pool.some(p=>p[0].toLowerCase()===w.toLowerCase()))pool.push([w,r])})});
-const blanks=[];
-function card(l,i,hueco){const d=document.createElement('div');d.className='line';const ru=l.ru.split(' '),tr=l.tr.split(' ');const bl=hueco?(l.blank||[]):[];
-  const html=ru.map((w,k)=>{if(!bl.includes(k))return '<span class="w" data-k="'+k+'">'+esc(w)+'</span>';const [core,punct]=split(w);
-    const others=mix(pool.filter(p=>p[0].toLowerCase()!==core.toLowerCase()),i*7+k+1).slice(0,3);
-    const opts=mix([[core,split(tr[k])[0]]].concat(others),i*5+k+2);
-    return '<span class="w" data-k="'+k+'"><select data-ok="'+esc(core)+'" aria-label="Elige la palabra"><option value="">…</option>'+opts.map(o=>'<option value="'+esc(o[0])+'">'+pic(o[0])+' '+esc(o[0])+' ('+esc(o[1])+')</option>').join('')+'</select>'+esc(punct)+'</span>'}).join(' ');
+const low=s=>s.toLowerCase();
+const pool=[];D.lines.concat(D.more).forEach(l=>{const ru=l.ru.split(' '),tr=l.tr.split(' ');(l.blank||[]).forEach(k=>{const w=low(split(ru[k])[0]),r=low(split(tr[k])[0]);if(!pool.some(p=>p[0]===w))pool.push([w,r])})});
+const G2={items:[],el:$('score')},G3={items:[],el:$('score3')};
+function score(g){g.el.textContent='Correctas: '+g.items.filter(x=>x.ok).length+' / '+g.items.length}
+function card(l,i,hueco,grp){const d=document.createElement('div');d.className='line';const ru=l.ru.split(' '),tr=l.tr.split(' ');const bl=hueco?(l.blank||[]):[];
+  const html=ru.map((w,k)=>{if(!bl.includes(k))return '<span class="w" data-k="'+k+'">'+esc(w)+'</span>';const sp=split(w),core=low(sp[0]),punct=sp[1];
+    // todas las opciones llevan la misma mayúscula o minúscula, para que eso no delate la respuesta
+    const fmt=x=>k===0?x[0].toUpperCase()+x.slice(1):x;
+    const others=mix(pool.filter(p=>p[0]!==core),i*7+k+1).slice(0,3);
+    const opts=mix([[core,low(split(tr[k])[0])]].concat(others),i*5+k+2);
+    return '<span class="w" data-k="'+k+'"><select data-ok="'+esc(fmt(core))+'" aria-label="Elige la palabra"><option value="">…</option>'+opts.map(o=>'<option value="'+esc(fmt(o[0]))+'">'+pic(o[0])+' '+esc(fmt(o[0]))+' ('+esc(o[1])+')</option>').join('')+'</select>'+esc(punct)+'</span>'}).join(' ');
   const trh=tr.map((w,k)=>'<span class="w" data-k="'+k+'">'+esc(w)+'</span>').join(' ');
   d.innerHTML='<div class="btns" style="margin:0 0 6px"><button class="btn slow">🐢 Despacio</button><button class="btn">▶ Normal</button></div>'+
    '<div class="lbl">'+(bl.length?'Elige la palabra que falta':'En ruso')+'</div><div class="ru">'+html+'</div>'+
@@ -114,14 +131,14 @@ function card(l,i,hueco){const d=document.createElement('div');d.className='line
   const mark=()=>{const t=a.currentTime;let k=-1;l.t.forEach((x,j)=>{if(t>=x)k=j});ws.forEach(w=>w.classList.toggle('now',+w.dataset.k===k));if(!a.paused&&!a.ended)raf=requestAnimationFrame(mark)};
   const clear=()=>{cancelAnimationFrame(raf);ws.forEach(w=>w.classList.remove('now'));d.classList.remove('playing')};
   a.addEventListener('play',()=>{d.classList.add('playing');mark()});a.addEventListener('pause',clear);a.addEventListener('ended',clear);
-  const sels=[...d.querySelectorAll('select')];sels.forEach(sel=>{const it={ok:false};blanks.push(it);
+  const sels=[...d.querySelectorAll('select')];sels.forEach(sel=>{const it={ok:false};grp.items.push(it);
     sel.onchange=()=>{if(!sel.value){return}it.ok=sel.value===sel.dataset.ok;sel.classList.toggle('ok',it.ok);sel.classList.toggle('bad',!it.ok);
       const all=sels.every(x=>x.value===x.dataset.ok);d.classList.toggle('ok',all);d.classList.toggle('bad',!it.ok);
-      d.querySelector('.msg').textContent=all?'¡Correcto! '+sels.map(x=>pic(x.dataset.ok)).join(' '):(it.ok?'':'No es esa. Escucha otra vez y mira qué palabra se marca.');score()}});
+      d.querySelector('.msg').textContent=all?'¡Correcto! '+sels.map(x=>pic(x.dataset.ok)).join(' '):(it.ok?'':'No es esa. Escucha otra vez y mira qué palabra se marca.');score(grp)}});
   return d}
 
 // 1) Transcripción y traducción, en el orden en que aparecen en el video
-const rcards=D.lines.map((l,i)=>{const d=card(l,i,false);$('rlines').appendChild(d);return d});
+const rcards=D.lines.map((l,i)=>{const d=card(l,i,false,G2);$('rlines').appendChild(d);return d});
 let chain=0;const allBtn=$('all');
 function stopAll(){chain=0;allBtn.textContent='▶ Escuchar todo despacio'}
 allBtn.onclick=()=>{if(chain){stopAll();if(now)now.pause();return}chain=1;allBtn.textContent='■ Detener';let i=0;
@@ -129,11 +146,21 @@ allBtn.onclick=()=>{if(chain){stopAll();if(now)now.pause();return}chain=1;allBtn
     d.audio.onended=()=>{d.audio.onended=null;if(chain)setTimeout(next,700)};play(d.audio,0.6)};next()};
 
 // 2) Práctica: la misma frase con la palabra del vocabulario para elegir
-D.lines.forEach((l,i)=>{if((l.blank||[]).length)$('lines').appendChild(card(l,i,true))});
-function score(){$('score').textContent='Correctas: '+blanks.filter(x=>x.ok).length+' / '+blanks.length}
-score();
+D.lines.forEach((l,i)=>{if((l.blank||[]).length)$('lines').appendChild(card(l,i,true,G2))});
+
+// 3) Más ejemplos: frases nuevas con las mismas palabras, y situaciones para elegir qué palabra usar
+D.more.forEach((l,i)=>$('mlines').appendChild(card(l,i+100,true,G3)));
+D.sit.forEach((q,i)=>{const v=D.vocab[q[1]],d=document.createElement('div');d.className='line';
+  const opts=mix([v].concat(mix(D.vocab.filter((x,j)=>j!==q[1]),i*11+3).slice(0,3)),i*13+5);
+  d.innerHTML='<div class="lbl">Situación</div><div class="es" style="font-size:19px;color:var(--ink)">'+esc(q[0])+'</div>'+
+    '<div class="row" style="margin-top:10px"><select aria-label="Elige la palabra"><option value="">…</option>'+opts.map(o=>'<option value="'+esc(o[0])+'">'+esc(o[0])+' ('+esc(o[1])+')</option>').join('')+'</select><button class="play hide" aria-label="Escuchar">▶</button></div><div class="msg"></div>';
+  const a=new Audio(v[3]),sel=d.querySelector('select'),pb=d.querySelector('.play'),it={ok:false};G3.items.push(it);pb.onclick=()=>play(a,1);
+  sel.onchange=()=>{if(!sel.value){return}it.ok=sel.value===v[0];d.classList.toggle('ok',it.ok);d.classList.toggle('bad',!it.ok);pb.classList.toggle('hide',!it.ok);
+    d.querySelector('.msg').textContent=it.ok?pic(v[0])+' ¡Correcto! '+v[0]+' = '+v[2]:'No es esa. Prueba con otra.';if(it.ok){stopAll();play(a,1)}score(G3)};
+  $('sits').appendChild(d)});
+score(G2);score(G3);
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{stopAll();if(now)now.pause();document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
-  ['read','prac'].forEach(m=>$(m).classList.toggle('hide',m!==b.dataset.m))});
+  ['read','prac','more'].forEach(m=>$(m).classList.toggle('hide',m!==b.dataset.m))});
 
 // Vocabulario: lista para escuchar
 D.vocab.forEach(v=>{const d=document.createElement('div');d.className='line';
