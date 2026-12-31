@@ -7,7 +7,7 @@ window.SECCIONES = [
     titulo: "Ruso con Katia",
     imagen: "ruso-con-katia/katia.jpg",
     texto: {
-      es: "Curso gratuito de ruso desde el alfabeto: 52 videos de 5 minutos con cuestionarios.",
+      es: "Habla ruso desde cero, gratis: 52 clases de unos 5 minutos con cuestionarios, y la serie «Marco en Moscú».",
       en: "Free Russian course from the alphabet: 52 five-minute videos with quizzes.",
       it: "Corso di russo gratuito dall'alfabeto: 52 video di 5 minuti con quiz.",
       pt: "Curso de russo grátis a partir do alfabeto: 52 vídeos de 5 minutos com questionários.",

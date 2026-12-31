@@ -32,7 +32,8 @@ h2{font-size:22px;margin:30px 0 8px}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
 .btn{border-radius:999px;padding:9px 16px;font:600 15px "Fira Sans",sans-serif;text-decoration:none;border:1.5px solid var(--line);color:var(--ink);background:#fff}
 .btn.go{background:var(--blue);border-color:var(--blue);color:#fff}
-.btn.off{color:var(--muted);background:var(--cream)}
+.prox{border-style:dashed;background:transparent;justify-content:center;text-align:center;min-height:180px}.prox .in{justify-content:center}
+.foot{color:var(--muted);font-size:14px;margin:26px 0 0}
 </style>
 </head>
 <body>
@@ -48,22 +49,14 @@ h2{font-size:22px;margin:30px 0 8px}
 </ul>
 <h2>Episodios</h2>
 <div class="grid" id="eps"></div>
+<p class="foot">Katia, Marco y los demás son personajes creados con IA.</p>
 </main>
+<script src="episodios.js"></script>
 <script>
-// Un episodio por línea, en orden. yt: ID del video (vacío = aún no publicado). pagina: carpeta de práctica (vacío = aún no publicada).
-const EPS=[
- {n:1,ru:"Привет, Москва!",es:"¡Hola, Moscú!",img:"img/ep01.jpg",aprendes:"Tus primeras 9 letras rusas y 10 palabras que ya puedes leer.",yt:"uDXF8M3T85g",pagina:"ep01/"},
- {n:2,ru:"Это Арбат!",es:"¡Esto es el Arbat!",img:"img/ep02.jpg",aprendes:"10 letras nuevas y cómo decir «¡No me digas!» y «¡Mucho gusto!».",yt:"aLXpybn65VI",pagina:"ep02/"},
- {n:3,ru:"Борщ и чай",es:"Borsch y té",img:"img/ep03.jpg",aprendes:"Las últimas letras del alfabeto y la palabra mágica para pedir en un café: «Можно…?».",yt:"pMt985uZJWE",desde:"2026-12-29T18:00:00-05:00",pagina:""},
- {n:4,ru:"Кто это?",es:"¿Quién es?",img:"img/ep04.jpg",aprendes:"Tus primeras preguntas en ruso: «¿qué es esto?» y «¿quién es?». Y a no confundir mesa con silla.",yt:"hFixEJ41xIE",desde:"2026-12-30T18:00:00-05:00",pagina:""}
-];
-// "desde": hora de estreno en YouTube. Antes de esa hora se muestra la fecha; después, el botón del video.
-const listo=e=>e.yt&&(!e.desde||Date.now()>=Date.parse(e.desde));
-const estreno=e=>e.desde?'Estreno: '+new Date(e.desde).toLocaleString('es',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'Video: muy pronto';
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-document.getElementById('eps').innerHTML=EPS.map(e=>'<article class="ep"><img src="'+e.img+'" alt="Portada del episodio '+e.n+'" loading="lazy"><div class="in"><div class="num">Episodio '+e.n+'</div><div class="ru">'+esc(e.ru)+'</div><div class="es">'+esc(e.es)+'</div><div class="learn">'+esc(e.aprendes)+'</div><div class="btns">'+
- (listo(e)?'<a class="btn go" href="https://www.youtube.com/watch?v='+e.yt+'" target="_blank" rel="noopener">▶ Ver el video</a>':'<span class="btn off">'+esc(estreno(e))+'</span>')+
- (e.pagina?'<a class="btn" href="'+e.pagina+'">Practicar</a>':'')+'</div></div></article>').join('');
+const L=EPISODIOS.filter(epListo),P=EPISODIOS.find(e=>!epListo(e)),V=/[?&]preview=1/.test(location.search)?'?preview=1':'';
+document.getElementById('eps').innerHTML=L.map(e=>'<article class="ep"><img src="'+portada(e)+'" alt="Portada del episodio '+e.n+'" loading="lazy"><div class="in"><div class="num">Episodio '+e.n+'</div><div class="ru">'+esc(e.ru)+'</div><div class="es">'+esc(e.es)+'</div><div class="learn">'+esc(e.aprendes)+'</div><div class="btns"><a class="btn go" href="'+e.pagina+V+'">Ver y practicar</a><a class="btn" href="https://www.youtube.com/watch?v='+e.yt+'" target="_blank" rel="noopener">▶ YouTube</a></div></div></article>').join('')+
+ (P?'<article class="ep prox"><div class="in"><div class="num">Próximo episodio</div><div class="ru">Episodio '+P.n+'</div><div class="es">Se estrena el '+new Date(P.desde).toLocaleString('es',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})+'.</div></div></article>':'');
 </script>
 </body>
 </html>
