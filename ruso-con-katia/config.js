@@ -97,7 +97,7 @@ window.SITE_CONFIG = {
   memberLabel: "⭐ Hazte miembro",
 
   // Sección «Vocabulario y Podcast»: por ahora todo es gratis. Pega el ID de YouTube en "yt"
-  // cuando el video ya sea público; mientras esté vacío, la página dice «Próximamente».
+  // y la hora de estreno en "desde": hasta esa hora, o si "yt" está vacío, dice «Próximamente».
   // Para volver a los niveles de pago: extrasRelease en false, memberUrl y tiersGuardados -> tiers.
   extrasRelease: true,
   extrasTitle: "Vocabulario y Podcast",
@@ -125,10 +125,10 @@ window.SITE_CONFIG = {
     {"id": "voc-16", "series": "Vocabulario", "title": "Lección 16 · El genitivo: У меня́ нет биле́та", "free": true, "yt": ""},
     {"id": "voc-17", "series": "Vocabulario", "title": "Lección 17 · Два до́ма, три кни́ги · Números con sustantivos", "free": true, "yt": ""},
     {"id": "voc-18", "series": "Vocabulario", "title": "Lección 18 · Свой — mi propio · Он берёт свой чемода́н", "free": true, "yt": ""},
-    {"id": "pod-00", "series": "Podcast", "title": "El alfabeto ruso", "free": true, "yt": ""},
-    {"id": "pod-01", "series": "Podcast", "title": "Lección 1 · ¿Quién es? ¿Qué es? — Кто это? Что это?", "free": true, "yt": ""},
-    {"id": "pod-02", "series": "Podcast", "title": "Lección 2 · ¿Cómo te llamas? — Как тебя зовут?", "free": true, "yt": ""},
-    {"id": "pod-03", "series": "Podcast", "title": "Lección 3 · ¿Cómo estás? — Как дела?", "free": true, "yt": ""},
+    {"id": "pod-00", "series": "Podcast", "title": "El alfabeto ruso", "free": true, "yt": "QXmqZgyz6qI", "desde": "2027-01-02T20:00:00-05:00"},
+    {"id": "pod-01", "series": "Podcast", "title": "Lección 1 · ¿Quién es? ¿Qué es? — Кто это? Что это?", "free": true, "yt": "b2bBmrlxPPw", "desde": "2027-01-04T20:00:00-05:00"},
+    {"id": "pod-02", "series": "Podcast", "title": "Lección 2 · ¿Cómo te llamas? — Как тебя зовут?", "free": true, "yt": "ibpkntY0E9o", "desde": "2027-01-06T20:00:00-05:00"},
+    {"id": "pod-03", "series": "Podcast", "title": "Lección 3 · ¿Cómo estás? — Как дела?", "free": true, "yt": "gSUVc7wpqoI", "desde": "2027-01-08T20:00:00-05:00"},
     {"id": "pod-04", "series": "Podcast", "title": "Lección 4 · El plural: Это дом. Это дома́.", "free": true, "yt": ""},
     {"id": "pod-05", "series": "Podcast", "title": "Lección 5 · ¿De quién es? — Чей это? Мой, моя́, моё", "free": true, "yt": ""},
     {"id": "pod-06", "series": "Podcast", "title": "Lección 6 · Tengo… — У меня́ есть…", "free": true, "yt": ""},
